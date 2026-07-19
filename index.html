@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>情绪微光</title>
+<style>
+  :root {
+    --deep-navy: #211d3d;
+    --twilight: #423b6b;
+    --twilight-2: #574d7e;
+    --warm-glow: #f2b872;
+    --warm-glow-soft: #f6cd97;
+    --mist: #cdc6e6;
+    --mist-dim: #9d95bd;
+    --paper: #faf6ef;
+    --ink: #2e2b3d;
+    --ink-light: #6b6580;
+    --ink-faint: #b0a9c0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--deep-navy);
+    font-family: 'PingFang SC','Microsoft YaHei','Hiragino Sans GB', sans-serif;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .app {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;
+    max-height: 880px;
+    overflow: hidden;
+  }
+
+  /* ==================== PAGES ==================== */
+  .page { display: none; width: 100%; height: 100%; position: absolute; inset: 0; }
+  .page.active { display: flex; }
+  .page { transition: opacity .35s ease; }
+  .page.fade-out { opacity: 0; }
+
+  /* ==================== PAGE 1: HOME ==================== */
+  #page-home {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9% 8% 8%;
+    background: radial-gradient(120% 65% at 50% 0%, var(--twilight-2) 0%, var(--twilight) 38%, var(--deep-navy) 78%);
+  }
+
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: var(--mist);
+    opacity: .35;
+    animation: twinkle 5s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100%{ opacity:.15; } 50%{ opacity:.6; } }
+
+  .orb-wrap {
+    position: relative;
+    width: 220px; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 4vh;
+  }
+  .orb-ring {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(205,198,230,0.18);
+  }
+  .orb {
+    width: 132px; height: 132px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, var(--warm-glow-soft) 0%, var(--warm-glow) 45%, rgba(242,184,114,0.15) 72%, rgba(242,184,114,0) 100%);
+    filter: blur(0.4px);
+    animation: breathe 4.6s ease-in-out infinite;
+    box-shadow: 0 0 60px 10px rgba(242,184,114,0.25);
+  }
+  @keyframes breathe { 0%,100%{ transform:scale(0.86); opacity:.82; } 50%{ transform:scale(1.06); opacity:1; } }
+
+  .home-middle {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 22px;
+  }
+  .invite {
+    font-family: 'Songti SC','STSong', serif;
+    color: var(--mist);
+    font-size: 20px; line-height: 1.9; letter-spacing: 1px;
+    max-width: 280px; font-weight: 400; opacity: 0.94;
+  }
+  .invite .accent { color: var(--warm-glow-soft); }
+
+  .home-bottom {
+    width: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+    padding-bottom: 2vh;
+  }
+  .cta {
+    appearance: none; border: none; cursor: pointer;
+    width: 100%; max-width: 300px;
+    padding: 18px 20px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    box-shadow: 0 10px 28px -8px rgba(242,184,114,0.55);
+    color: #2c2110;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .cta:active { transform: scale(0.97); box-shadow: 0 6px 18px -6px rgba(242,184,114,0.5); }
+  .cta .line1 { font-size: 16px; font-weight: 600; letter-spacing: 1px; }
+  .cta .line2 { font-size: 12.5px; font-weight: 500; opacity: .72; letter-spacing: 0.5px; }
+  .hint { font-size: 11.5px; color: var(--mist-dim); letter-spacing: 1px; }
+
+  /* ==================== BREATHING TRANSITION ==================== */
+  #page-breathe {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--deep-navy);
+    z-index: 100;
+  }
+
+  .breathe-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .breathe-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, var(--warm-glow-soft) 0%, var(--warm-glow) 50%, rgba(242,184,114,0.08) 100%);
+    box-shadow: 0 0 60px 15px rgba(242,184,114,0.2);
+    transition: transform 3.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 3.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 3.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+
+  .breathe-circle.inhale {
+    transform: scale(1.5);
+    opacity: 1;
+    box-shadow: 0 0 90px 25px rgba(242,184,114,0.35);
+  }
+
+  .breathe-circle.exhale {
+    transform: scale(0.6);
+    opacity: 0.7;
+    box-shadow: 0 0 40px 8px rgba(242,184,114,0.15);
+  }
+
+  .breathe-ring {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(205,198,230,0.1);
+    transition: transform 3.2s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 3.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+  .breathe-ring.inhale {
+    transform: scale(1.3);
+    opacity: 0.6;
+  }
+  .breathe-ring.exhale {
+    transform: scale(0.7);
+    opacity: 0.3;
+  }
+
+  .breathe-text {
+    margin-top: 48px;
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 28px;
+    letter-spacing: 8px;
+    color: var(--mist);
+    opacity: 0;
+    transition: opacity .6s ease;
+    min-height: 42px;
+    text-align: center;
+  }
+  .breathe-text.visible { opacity: 1; }
+
+  .breathe-count {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--mist-dim);
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity .4s ease;
+    min-height: 20px;
+  }
+  .breathe-count.visible { opacity: 1; }
+
+  .breathe-skip {
+    position: absolute;
+    bottom: 60px;
+    appearance: none; border: none; cursor: pointer;
+    background: none;
+    color: var(--mist-dim);
+    font-size: 13px;
+    font-family: inherit;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    transition: opacity .3s;
+  }
+  .breathe-skip:hover { opacity: 0.9; }
+
+  /* ==================== PAGE 2: EMOTION LOG (shared header styles) ==================== */
+  .back-btn {
+    appearance: none; border: none; background: none; cursor: pointer;
+    font-size: 22px; color: var(--ink-light); padding: 4px;
+    transition: color .2s;
+  }
+  .back-btn:active { color: var(--ink); }
+
+  .mini-orb {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, var(--warm-glow-soft) 0%, var(--warm-glow) 50%, rgba(242,184,114,0) 100%);
+    box-shadow: 0 0 18px 4px rgba(242,184,114,0.2);
+    animation: breathe-mini 5s ease-in-out infinite;
+  }
+  @keyframes breathe-mini { 0%,100%{ transform:scale(0.92); opacity:.8; } 50%{ transform:scale(1.04); opacity:1; } }
+
+  .log-header-title {
+    font-size: 15px; color: var(--ink-light); letter-spacing: 0.5px;
+  }
+
+  /* ==================== PAGE 3: FEEDBACK ==================== */
+  #page-feedback {
+    flex-direction: column;
+    background: radial-gradient(120% 65% at 50% 0%, var(--twilight-2) 0%, var(--twilight) 38%, var(--deep-navy) 78%);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fb-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px 0;
+  }
+
+  .fb-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 24px 20px;
+    text-align: center;
+  }
+
+  .silhouette-wrap {
+    position: relative;
+    width: 160px; height: 200px;
+    margin-bottom: 24px;
+  }
+
+  .silhouette-glow {
+    position: absolute;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--warm-glow-soft) 0%, rgba(242,184,114,0.15) 60%, transparent 100%);
+    top: 72px; left: 50%;
+    transform: translateX(-50%);
+    animation: heart-glow 3s ease-in-out infinite;
+  }
+  @keyframes heart-glow {
+    0%,100% { opacity: .5; transform: translateX(-50%) scale(0.9); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+  }
+
+  .fb-affirmation {
+    font-family: 'Songti SC','STSong', serif;
+    color: var(--mist);
+    font-size: 15px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    opacity: 0.92;
+    max-width: 300px;
+  }
+  .fb-affirmation .title-line {
+    font-size: 18px;
+    color: var(--warm-glow-soft);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .fb-divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(205,198,230,0.2);
+    margin: 20px auto 28px;
+  }
+
+  .fb-stats { padding: 0 24px 40px; }
+
+  .fb-stats-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--mist);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .stats-empty {
+    text-align: center;
+    color: var(--mist-dim);
+    font-size: 14px;
+    padding: 30px 0;
+    line-height: 1.8;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(205,198,230,0.12);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .stat-card .stat-emoji { font-size: 26px; margin-bottom: 6px; }
+  .stat-card .stat-label { font-size: 13px; color: var(--mist-dim); margin-bottom: 4px; }
+  .stat-card .stat-count {
+    font-size: 28px; font-weight: 700;
+    color: var(--warm-glow-soft);
+  }
+  .stat-card .stat-unit { font-size: 12px; color: var(--mist-dim); }
+
+  .recent-title {
+    font-size: 14px;
+    color: var(--mist-dim);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .recent-entry {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(205,198,230,0.1);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .recent-entry .re-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .recent-entry .re-emotion {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--warm-glow-soft);
+  }
+  .recent-entry .re-date {
+    font-size: 11.5px;
+    color: var(--mist-dim);
+  }
+  .recent-entry .re-event {
+    font-size: 13px;
+    color: var(--mist);
+    line-height: 1.6;
+    opacity: 0.85;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .fb-bottom {
+    padding: 10px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fb-calendar-wrap { padding: 0 24px; margin-bottom: 6px; }
+
+  /* ===== EXPANDABLE ===== */
+  .expandable {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(205,198,230,0.1);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .expand-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    color: var(--mist);
+    font-size: 15px; font-weight: 600; letter-spacing: .5px;
+    transition: background .2s;
+    user-select: none;
+  }
+  .expand-head:active { background: rgba(255,255,255,0.06); }
+  .expand-arrow { transition: transform .25s ease; font-size: 12px; color: var(--mist-dim); }
+  .expandable.open .expand-arrow { transform: rotate(180deg); }
+  .expand-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .35s ease;
+    padding: 0 16px;
+  }
+  .expandable.open .expand-body {
+    max-height: 1000px;
+    padding: 4px 16px 16px;
+  }
+
+  /* ===== CALENDAR ===== */
+  .calendar-section { margin-top: 26px; }
+  .calendar-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .calendar-month {
+    font-size: 16px; font-weight: 600; color: var(--mist);
+    letter-spacing: 1px;
+  }
+  .calendar-nav {
+    appearance: none; border: none; cursor: pointer;
+    background: rgba(255,255,255,0.06); color: var(--mist);
+    width: 28px; height: 28px; border-radius: 50%;
+    font-size: 14px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(205,198,230,0.14);
+    transition: background .2s;
+  }
+  .calendar-nav:active { background: rgba(255,255,255,0.12); }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .calendar-weekday {
+    text-align: center; font-size: 11px; color: var(--mist-dim);
+    padding-bottom: 4px; letter-spacing: 1px;
+  }
+  .calendar-day {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(205,198,230,0.08);
+    color: var(--mist);
+    font-size: 11px;
+    position: relative;
+    transition: transform .15s ease, background .2s;
+  }
+  .calendar-day.empty { background: transparent; border-color: transparent; }
+  .calendar-day.today { border-color: var(--warm-glow); box-shadow: 0 0 8px rgba(242,184,114,0.2); }
+  .calendar-day.has-record { cursor: pointer; background: rgba(255,255,255,0.09); }
+  .calendar-day.has-record:active { transform: scale(0.95); }
+  .calendar-day .day-num { font-size: 12px; font-weight: 500; }
+  .calendar-day .day-emoji { font-size: 16px; line-height: 1; }
+  .calendar-day .day-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--warm-glow); position: absolute; bottom: 4px;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(12,10,28,0.72);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%; max-width: 360px;
+    max-height: 80vh; overflow-y: auto;
+    background: linear-gradient(180deg, #3a3760 0%, #2c294d 100%);
+    border: 1px solid rgba(205,198,230,0.16);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    transform: translateY(12px);
+    transition: transform .25s ease;
+  }
+  .modal-overlay.show .modal-card { transform: translateY(0); }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .modal-title {
+    font-size: 16px; font-weight: 600; color: var(--mist); letter-spacing: 1px;
+  }
+  .modal-close {
+    appearance: none; border: none; cursor: pointer;
+    background: transparent; color: var(--mist-dim);
+    font-size: 24px; line-height: 1; padding: 0 2px;
+  }
+  .modal-close:active { color: var(--mist); }
+  .modal-body { color: var(--mist); }
+  .modal-date {
+    font-size: 13px; color: var(--warm-glow-soft); margin-bottom: 16px; letter-spacing: .5px;
+  }
+  .modal-record {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(205,198,230,0.1);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .modal-record:last-child { margin-bottom: 0; }
+  .modal-record .re-emotion-line {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; font-weight: 600; color: var(--warm-glow-soft);
+    margin-bottom: 10px;
+  }
+  .modal-record .re-label {
+    font-size: 11px; color: var(--mist-dim); margin-bottom: 3px; letter-spacing: .5px;
+  }
+  .modal-record .re-text {
+    font-size: 13.5px; line-height: 1.6; color: var(--mist); margin-bottom: 10px;
+  }
+  .modal-record .re-text:last-child { margin-bottom: 0; }
+  .modal-empty {
+    text-align: center; color: var(--mist-dim); font-size: 14px; padding: 20px 0; line-height: 1.8;
+  }
+
+  .fb-home-btn {
+    appearance: none; border: none; cursor: pointer;
+    padding: 14px 40px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(205,198,230,0.2);
+    color: var(--mist);
+    font-size: 14px; font-family: inherit;
+    letter-spacing: 1px;
+    transition: background .2s;
+  }
+  .fb-home-btn:active { background: rgba(255,255,255,0.14); }
+
+  .clear-btn {
+    appearance: none; border: none; cursor: pointer;
+    background: none;
+    color: var(--mist-dim);
+    font-size: 12px; font-family: inherit;
+    opacity: 0.6;
+    transition: opacity .2s;
+  }
+  .clear-btn:hover { opacity: 1; }
+
+  /* ==================== PAGE 2: EMOTION WHEEL ==================== */
+  #page-log {
+    flex-direction: column;
+    background: #1F1D3E;
+    overflow: hidden;
+  }
+
+  .wheel-top-section{
+    flex:0 0 auto;
+    padding:20px 26px 14px;
+  }
+  .wheel-top-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:20px;
+  }
+  .wheel-top-back{appearance:none;border:none;background:none;cursor:pointer;font-size:20px;color:var(--mist);padding:4px}
+  .wheel-top-nav-title{font-family:'Songti SC','STSong',serif;font-size:16px;font-weight:600;color:var(--mist);letter-spacing:.5px}
+  .wheel-top-info{
+    width:26px;height:26px;border-radius:50%;
+    border:1.3px solid var(--mist-dim);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--mist-dim);font-style:italic;font-family:serif;
+  }
+  .wheel-eyebrow{
+    font-size:11px;font-weight:600;color:var(--warm-glow-soft);
+    letter-spacing:2.5px;text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .wheel-headline{
+    font-family:'Songti SC','STSong',serif;
+    font-size:22px;font-weight:600;color:#ffffff;
+    line-height:1.4;margin-bottom:10px;
+  }
+  .wheel-subtext{
+    font-family:'Songti SC','STSong',serif;
+    font-style:italic;
+    font-size:13px;color:var(--mist);
+    line-height:1.65;
+    opacity:0.85;
+  }
+
+  .wheel-section{
+    flex:1;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .crumb{
+    position:absolute;top:12px;left:26px;right:26px;
+    font-size:12px;color:var(--mist-dim);
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    min-height:20px;z-index:10;
+  }
+  .crumb-btn{cursor:pointer;color:var(--mist);opacity:.75;background:none;border:none;font:inherit;font-size:12px;padding:0}
+  .crumb-btn:hover{opacity:1}
+  .crumb-sep{opacity:.3;font-size:10px}
+  .crumb-cur{color:var(--warm-glow-soft);opacity:1;font-weight:600}
+
+  .wheel-zoom{
+    width:700px;height:700px;
+    transition:transform 1s cubic-bezier(.4,0,.12,1);
+    will-change:transform;position:absolute;
+  }
+  #wsvg{
+    width:700px;height:700px;
+    transition:transform 1s cubic-bezier(.4,0,.12,1);
+    transform-origin:350px 350px;
+    will-change:transform;
+  }
+  .seg{
+    cursor:pointer;
+    transition:opacity .5s ease,filter .3s ease;
+    stroke:none;
+  }
+  .seg:hover{filter:brightness(1.15)}
+  .seg.dim{opacity:.12;pointer-events:none}
+  .seg.dim2{opacity:.05;pointer-events:none}
+  .seg.fade1{opacity:.22}
+  .seg.fade2{opacity:.22}
+
+  .lbl{
+    font-family:'PingFang SC','Microsoft YaHei',sans-serif;
+    fill:#ffffff;text-anchor:middle;dominant-baseline:central;
+    pointer-events:none;transition:opacity .5s ease;
+  }
+  .lbl.r1{font-size:14px;font-weight:600;letter-spacing:1.5px;fill:#ffffff}
+  .lbl.r2{font-size:10px;font-weight:600;letter-spacing:.5px;fill:#ffffff;opacity:0.92}
+  .lbl.r3{font-size:8px;font-weight:500;letter-spacing:.3px;fill:#ffffff;opacity:0.85}
+  .lbl.dim{opacity:.05}
+  .lbl.fade1{opacity:.28}
+  .lbl.fade2{opacity:.28}
+
+  .wheel-hint-bar{
+    position:absolute;bottom:10px;left:0;right:0;
+    text-align:center;
+    font-size:11.5px;color:var(--mist-dim);opacity:.7;
+    letter-spacing:1.5px;z-index:10;
+  }
+
+  .confirm-bar{
+    position:absolute;bottom:0;left:0;right:0;
+    padding:18px 24px 26px;
+    display:flex;flex-direction:column;align-items:center;gap:12px;
+    background:linear-gradient(transparent,rgba(31,29,62,.98) 35%);
+    z-index:20;
+    transform:translateY(100%);
+    transition:transform .4s cubic-bezier(.4,0,.12,1);
+  }
+  .confirm-bar.show{transform:translateY(0)}
+  .confirm-label{font-size:13px;color:var(--mist);letter-spacing:.5px;font-family:'Songti SC',serif}
+  .confirm-btn{
+    appearance:none;border:none;cursor:pointer;
+    padding:13px 40px;border-radius:999px;
+    font-size:13.5px;font-weight:600;font-family:inherit;
+    color:#2c2110;letter-spacing:1.5px;
+    background:linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    box-shadow:0 6px 16px -6px rgba(242,184,114,.5);
+    transition:all .25s ease;
+  }
+  .confirm-btn:hover{filter:brightness(1.05)}
+  .confirm-btn:active{transform:scale(.97)}
+
+  /* ==================== PAGE: REFLECTION CARDS ==================== */
+  #page-reflect {
+    flex-direction: column;
+    background: radial-gradient(120% 65% at 50% 0%, var(--twilight-2) 0%, var(--twilight) 38%, var(--deep-navy) 78%);
+  }
+  .reflect-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px 0;
+  }
+  .reflect-progress {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 16px 0 4px;
+  }
+  .reflect-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(205,198,230,0.25);
+    transition: background .3s, transform .3s;
+  }
+  .reflect-dot.done { background: var(--warm-glow-soft); }
+  .reflect-dot.current { background: var(--warm-glow); transform: scale(1.4); }
+
+  .reflect-viewport {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .reflect-track {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    transition: transform .55s cubic-bezier(.4,0,.15,1);
+  }
+  .reflect-card {
+    flex: 0 0 25%;
+    width: 25%;
+    box-sizing: border-box;
+    padding: 24px 26px 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  .reflect-question {
+    font-family: 'Songti SC','STSong', serif;
+    color: var(--mist);
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .reflect-chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 18px;
+  }
+  .reflect-chip {
+    appearance: none; border: none; cursor: pointer;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13.5px; font-family: inherit;
+    color: var(--mist);
+    background: rgba(255,255,255,0.06);
+    border: 1.3px solid rgba(205,198,230,0.18);
+    transition: all .2s ease;
+  }
+  .reflect-chip:hover { border-color: rgba(242,184,114,0.4); }
+  .reflect-chip.picked {
+    background: var(--warm-glow);
+    color: #2c2110;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .reflect-input {
+    flex: 1;
+    width: 100%;
+    min-height: 110px;
+    border: 1.5px solid rgba(205,198,230,0.18);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 14.5px; line-height: 1.7;
+    font-family: inherit;
+    color: var(--mist);
+    background: rgba(255,255,255,0.04);
+    resize: none;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+    margin-bottom: 18px;
+  }
+  .reflect-input::placeholder { color: var(--mist-dim); }
+  .reflect-input:focus {
+    border-color: var(--warm-glow);
+    box-shadow: 0 0 0 3px rgba(242,184,114,0.15);
+  }
+  .reflect-confirm {
+    appearance: none; border: none; cursor: pointer;
+    padding: 15px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    box-shadow: 0 8px 22px -6px rgba(242,184,114,0.5);
+    color: #2c2110;
+    font-size: 15px; font-weight: 600; font-family: inherit;
+    letter-spacing: 1px;
+    transition: transform .25s, box-shadow .25s;
+    width: 100%;
+  }
+  .reflect-confirm:active { transform: scale(0.97); box-shadow: 0 4px 14px -4px rgba(242,184,114,0.45); }
+  .reflect-confirm.final-confirm {
+    background: linear-gradient(135deg, #cdc6e6 0%, #9d95bd 100%);
+    color: #211d3d;
+    box-shadow: 0 8px 22px -6px rgba(157,149,189,0.5);
+  }
+
+  /* ==================== REDUCED MOTION ==================== */
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .mini-orb, .star, .silhouette-glow { animation: none !important; }
+    .page { transition: none !important; }
+    .emotion-chip { transition: none !important; }
+    .breathe-circle { transition-duration: 0.01s !important; }
+    .breathe-ring { transition-duration: 0.01s !important; }
+    .wheel-zoom, #wsvg, .seg, .lbl, .confirm-bar { transition: none !important; }
+    .reflect-track { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== PAGE 1: HOME ===== -->
+  <div class="page active" id="page-home">
+    <div class="stars" id="stars"></div>
+    <div style="flex:0 0 auto; height:4%"></div>
+    <div class="orb-wrap">
+      <div class="orb-ring"></div>
+      <div class="orb"></div>
+    </div>
+    <div class="home-middle">
+      <div class="invite">
+        情绪像一点<span class="accent">微光</span>，<br>
+        一闪而过，也值得被看见。
+      </div>
+    </div>
+    <div class="home-bottom">
+      <button class="cta" id="btn-start">
+        <span class="line1">三次深呼吸</span>
+        <span class="line2">看见此刻情绪微光</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== BREATHING TRANSITION ===== -->
+  <div class="page" id="page-breathe">
+    <div class="breathe-container">
+      <div class="breathe-ring" id="breathe-ring"></div>
+      <div class="breathe-circle" id="breathe-circle"></div>
+    </div>
+    <div class="breathe-text" id="breathe-text"></div>
+    <div class="breathe-count" id="breathe-count"></div>
+    <button class="breathe-skip" id="breathe-skip">跳过</button>
+  </div>
+
+  <!-- ===== PAGE 2: EMOTION WHEEL ===== -->
+  <div class="page" id="page-log">
+    <div class="wheel-top-section">
+      <div class="wheel-top-nav">
+        <button class="wheel-top-back" id="btn-back">←</button>
+        <span class="wheel-top-nav-title">情绪轮盘</span>
+        <div class="wheel-top-info">i</div>
+      </div>
+      <div class="wheel-eyebrow">识别你此刻的状态</div>
+      <div class="wheel-headline">此刻，你真正的感受是什么？</div>
+      <div class="wheel-subtext">正念的第一步，是为情绪命名。从轮盘中心向外探索，找到最贴近你此刻内心的那个词。</div>
+    </div>
+
+    <div class="wheel-section">
+      <div class="crumb" id="crumb"></div>
+      <div class="wheel-zoom" id="zoomEl">
+        <svg id="wsvg" viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="wheel-hint-bar" id="hintBar">轻触选择</div>
+      <div class="confirm-bar" id="confirmBar">
+        <div class="confirm-label" id="confirmLabel"></div>
+        <button class="confirm-btn" id="confirmBtn">就是这个感觉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: REFLECTION CARDS ===== -->
+  <div class="page" id="page-reflect">
+    <div class="stars" id="stars-reflect"></div>
+    <div class="reflect-header">
+      <button class="back-btn" id="btn-back-reflect">←</button>
+      <div class="mini-orb"></div>
+      <span class="log-header-title">静静写下</span>
+    </div>
+    <div class="reflect-progress" id="reflect-progress">
+      <div class="reflect-dot"></div>
+      <div class="reflect-dot"></div>
+      <div class="reflect-dot"></div>
+      <div class="reflect-dot"></div>
+    </div>
+
+    <div class="reflect-viewport">
+      <div class="reflect-track" id="reflect-track">
+
+        <!-- Card 1: 情绪事件 -->
+        <div class="reflect-card">
+          <div class="reflect-question">发生了什么事？</div>
+          <div class="reflect-chips">
+            <button class="reflect-chip">工作</button>
+            <button class="reflect-chip">家庭</button>
+            <button class="reflect-chip">人际关系</button>
+            <button class="reflect-chip">健康</button>
+            <button class="reflect-chip">独处时刻</button>
+          </div>
+          <textarea class="reflect-input" data-field="event" placeholder="写下让你有情绪的这件事……"></textarea>
+          <button class="reflect-confirm" data-index="0">确认</button>
+        </div>
+
+        <!-- Card 2: 情绪开关 -->
+        <div class="reflect-card">
+          <div class="reflect-question">什么人、什么事，触发了我的情绪？</div>
+          <div class="reflect-chips">
+            <button class="reflect-chip">家人</button>
+            <button class="reflect-chip">同事</button>
+            <button class="reflect-chip">朋友</button>
+            <button class="reflect-chip">上班</button>
+            <button class="reflect-chip">游玩</button>
+          </div>
+          <textarea class="reflect-input" data-field="trigger" placeholder="写下触发这份情绪的人或事……"></textarea>
+          <button class="reflect-confirm" data-index="1">确认</button>
+        </div>
+
+        <!-- Card 3: 想法行为 -->
+        <div class="reflect-card">
+          <div class="reflect-question">脑子里闪过什么念头？说了什么，做了什么？</div>
+          <div class="reflect-chips">
+            <button class="reflect-chip">沉默不语</button>
+            <button class="reflect-chip">忍不住争吵</button>
+            <button class="reflect-chip">选择回避</button>
+            <button class="reflect-chip">说了出来</button>
+            <button class="reflect-chip">假装没事</button>
+          </div>
+          <textarea class="reflect-input" data-field="thoughts" placeholder="写下当时的念头和反应……"></textarea>
+          <button class="reflect-confirm" data-index="2">确认</button>
+        </div>
+
+        <!-- Card 4: 行为后果 -->
+        <div class="reflect-card">
+          <div class="reflect-question">这带来了什么影响？</div>
+          <div class="reflect-chips">
+            <button class="reflect-chip">关系紧张</button>
+            <button class="reflect-chip">心情低落</button>
+            <button class="reflect-chip">更加疏远</button>
+            <button class="reflect-chip">需要时间恢复</button>
+            <button class="reflect-chip">影响不大</button>
+          </div>
+          <textarea class="reflect-input" data-field="consequence" placeholder="写下这带来的影响……"></textarea>
+          <button class="reflect-confirm final-confirm" data-index="3">安住此刻</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 3: FEEDBACK ===== -->
+  <div class="page" id="page-feedback">
+    <div class="stars" id="stars-fb"></div>
+    <div class="fb-header">
+      <button class="back-btn" id="btn-back-fb">←</button>
+      <div class="mini-orb"></div>
+      <span class="log-header-title">安住此刻</span>
+    </div>
+    <div class="fb-hero">
+      <div class="silhouette-wrap">
+        <div class="silhouette-glow"></div>
+        <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <circle cx="80" cy="36" r="22" fill="rgba(205,198,230,0.18)" />
+          <path d="M80 58 C80 58, 56 68, 50 100 C46 122, 48 160, 52 185 L68 185 C66 165, 64 140, 66 120 L80 108 L94 120 C96 140, 94 165, 92 185 L108 185 C112 160, 114 122, 110 100 C104 68, 80 58, 80 58Z"
+                fill="rgba(205,198,230,0.18)" />
+          <path d="M56 78 C48 86, 44 96, 50 100 C56 104, 68 96, 76 88"
+                stroke="rgba(205,198,230,0.22)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M104 78 C112 86, 116 96, 110 100 C104 104, 92 96, 84 88"
+                stroke="rgba(205,198,230,0.22)" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="80" cy="92" r="6" fill="rgba(242,184,114,0.35)" />
+        </svg>
+      </div>
+      <div class="fb-affirmation">
+        <span class="title-line">今日安住</span>
+        我看见了，我在这里<br>
+        我不动，我可以爱自己
+      </div>
+    </div>
+    <div class="fb-divider"></div>
+    <div class="fb-calendar-wrap">
+      <div class="fb-stats-title">🌿 情绪回看</div>
+      <div id="calendar-container"></div>
+    </div>
+    <div class="fb-stats">
+      <div class="expandable" id="expand-distribution">
+        <div class="expand-head">
+          <span>情绪分布</span>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body" id="distribution-body"></div>
+      </div>
+      <div class="expandable" id="expand-recent">
+        <div class="expand-head">
+          <span>最近记录</span>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body" id="recent-body"></div>
+      </div>
+    </div>
+    <div class="fb-bottom">
+      <button class="fb-home-btn" id="btn-home-fb">回到首页</button>
+      <button class="clear-btn" id="btn-clear">清除所有记录</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== RECORD MODAL ===== -->
+<div class="modal-overlay" id="record-modal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-title">记录详情</span>
+      <button class="modal-close" id="modal-close">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  // ========== Stars ==========
+  function makeStars(id, count) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 55 + '%';
+      s.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+      el.appendChild(s);
+    }
+  }
+  makeStars('stars', 22);
+  makeStars('stars-fb', 18);
+  makeStars('stars-reflect', 16);
+
+  // ========== Navigation ==========
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => {
+      p.classList.remove('active');
+      p.classList.add('fade-out');
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('fade-out'));
+      const target = document.getElementById(id);
+      target.classList.add('active');
+      target.scrollTop = 0;
+      if (id === 'page-feedback') renderStats();
+      if (id === 'page-log') goLevel1();
+      if (id === 'page-reflect') resetReflect();
+    }, 300);
+  }
+
+  document.getElementById('btn-back').addEventListener('click', () => showPage('page-home'));
+  document.getElementById('btn-back-fb').addEventListener('click', () => showPage('page-home'));
+  document.getElementById('btn-home-fb').addEventListener('click', () => showPage('page-home'));
+
+  // ========== Breathing Transition ==========
+  let breatheTimeout = null;
+  let breatheSkipped = false;
+
+  function startBreathing() {
+    breatheSkipped = false;
+    showPage('page-breathe');
+
+    const circle = document.getElementById('breathe-circle');
+    const ring = document.getElementById('breathe-ring');
+    const text = document.getElementById('breathe-text');
+    const count = document.getElementById('breathe-count');
+
+    // reset
+    circle.className = 'breathe-circle';
+    ring.className = 'breathe-ring';
+    text.className = 'breathe-text';
+    text.textContent = '';
+    count.className = 'breathe-count';
+    count.textContent = '';
+
+    const totalBreaths = 3;
+    let currentBreath = 0;
+
+    function doOneBreath() {
+      if (breatheSkipped) return;
+      currentBreath++;
+
+      // show count
+      count.textContent = '第 ' + currentBreath + ' / ' + totalBreaths + ' 次';
+      count.classList.add('visible');
+
+      // INHALE — expand
+      circle.classList.remove('exhale');
+      circle.classList.add('inhale');
+      ring.classList.remove('exhale');
+      ring.classList.add('inhale');
+      text.textContent = '吸';
+      text.classList.add('visible');
+
+      breatheTimeout = setTimeout(() => {
+        if (breatheSkipped) return;
+
+        // EXHALE — contract
+        circle.classList.remove('inhale');
+        circle.classList.add('exhale');
+        ring.classList.remove('inhale');
+        ring.classList.add('exhale');
+        text.textContent = '呼';
+
+        breatheTimeout = setTimeout(() => {
+          if (breatheSkipped) return;
+
+          if (currentBreath < totalBreaths) {
+            doOneBreath();
+          } else {
+            // done — fade text
+            text.classList.remove('visible');
+            count.classList.remove('visible');
+            breatheTimeout = setTimeout(() => {
+              if (!breatheSkipped) showPage('page-log');
+            }, 800);
+          }
+        }, 3200);
+      }, 3200);
+    }
+
+    // short pause before starting
+    breatheTimeout = setTimeout(() => {
+      if (!breatheSkipped) doOneBreath();
+    }, 600);
+  }
+
+  function skipBreathing() {
+    breatheSkipped = true;
+    if (breatheTimeout) clearTimeout(breatheTimeout);
+    showPage('page-log');
+  }
+
+  document.getElementById('btn-start').addEventListener('click', startBreathing);
+  document.getElementById('breathe-skip').addEventListener('click', skipBreathing);
+
+  // ========== EMOTION WHEEL ==========
+  var WD=[
+    {n:'快乐',h:'#d9a54a',mid:[
+      {n:'满足',l:['愉悦','舒心']},
+      {n:'感恩',l:['温暖','幸福']},
+      {n:'自豪',l:['自信','成就感']},
+      {n:'乐观',l:['期待','希望']}
+    ]},
+    {n:'惊讶',h:'#9bad7e',mid:[
+      {n:'激动',l:['兴奋','狂喜']},
+      {n:'困惑',l:['迷茫','不解']},
+      {n:'震惊',l:['震撼','意外']}
+    ]},
+    {n:'恐惧',h:'#9c93ad',mid:[
+      {n:'害怕',l:['恐慌','惊恐']},
+      {n:'焦虑',l:['紧张','心慌']},
+      {n:'无助',l:['无力','脆弱']},
+      {n:'不安',l:['忐忑','警惕']}
+    ]},
+    {n:'愤怒',h:'#bc8874',mid:[
+      {n:'暴怒',l:['狂怒','怒火']},
+      {n:'受挫',l:['挫败','烦躁']},
+      {n:'被伤害',l:['委屈','痛心']},
+      {n:'不满',l:['恼火','厌烦']}
+    ]},
+    {n:'厌恶',h:'#7e9270',mid:[
+      {n:'反感',l:['排斥','抗拒']},
+      {n:'鄙视',l:['不屑','轻蔑']},
+      {n:'失望',l:['心寒','幻灭']}
+    ]},
+    {n:'悲伤',h:'#8993a6',mid:[
+      {n:'难过',l:['伤心','心碎']},
+      {n:'孤独',l:['寂寞','空虚']},
+      {n:'内疚',l:['自责','后悔']},
+      {n:'绝望',l:['沮丧','崩溃']}
+    ]},
+    {n:'平静',h:'#7fa08e',mid:[
+      {n:'放松',l:['惬意','从容']},
+      {n:'释然',l:['释怀','豁达']},
+      {n:'安定',l:['踏实','安心']}
+    ]}
+  ];
+
+  var WCX=350,WCY=350;
+  var WR1i=16,WR1o=92;
+  var WR2i=100,WR2o=188;
+  var WR3i=196,WR3o=305;
+  var WR1mid=54,WR2mid=144,WR3mid=250;
+  var WGAP_PX=5;
+  function wRingGapDeg(ri,ro){
+    var avgR=(ri+ro)/2;
+    return (WGAP_PX/avgR)*(180/Math.PI);
+  }
+  var WGAP1=wRingGapDeg(WR1i,WR1o);
+  var WGAP2=wRingGapDeg(WR2i,WR2o);
+  var WGAP3=wRingGapDeg(WR3i,WR3o);
+  var WCORE_ARC=360/WD.length;
+
+  var WRING1_FILL='#2c294d';
+  var WRING2_FILL='#3a3760';
+  var WRING3_FILL='#4a4778';
+
+  function wToRad(d){return(d-90)*Math.PI/180}
+  function wPolar(r,d){return{x:WCX+r*Math.cos(wToRad(d)),y:WCY+r*Math.sin(wToRad(d))}}
+  function wArcPath(ri,ro,sd,ed,gap){
+    var s=sd+gap,e=ed-gap;
+    if(e-s<0.3)return'';
+    var sr=wToRad(s),er=wToRad(e),lg=(e-s>180)?1:0;
+    if(ri===0){
+      return'M'+WCX+' '+WCY+
+        'L'+(WCX+ro*Math.cos(sr))+' '+(WCY+ro*Math.sin(sr))+
+        'A'+ro+' '+ro+' 0 '+lg+' 1 '+(WCX+ro*Math.cos(er))+' '+(WCY+ro*Math.sin(er))+'Z';
+    }
+    var x1=WCX+ri*Math.cos(sr),y1=WCY+ri*Math.sin(sr);
+    var x2=WCX+ro*Math.cos(sr),y2=WCY+ro*Math.sin(sr);
+    var x3=WCX+ro*Math.cos(er),y3=WCY+ro*Math.sin(er);
+    var x4=WCX+ri*Math.cos(er),y4=WCY+ri*Math.sin(er);
+    return'M'+x1+' '+y1+'L'+x2+' '+y2+'A'+ro+' '+ro+' 0 '+lg+' 1 '+x3+' '+y3+
+      'L'+x4+' '+y4+'A'+ri+' '+ri+' 0 '+lg+' 0 '+x1+' '+y1+'Z';
+  }
+
+  var wsvg=document.getElementById('wsvg');
+  var wAllSegs=[],wAllLabels=[];
+  var wRotation=0;
+
+  var wSegG=document.createElementNS('http://www.w3.org/2000/svg','g');wsvg.appendChild(wSegG);
+  var wLblG=document.createElementNS('http://www.w3.org/2000/svg','g');wsvg.appendChild(wLblG);
+
+  WD.forEach(function(core,ci){
+    var cStart=ci*WCORE_ARC,cEnd=(ci+1)*WCORE_ARC,cMid=(cStart+cEnd)/2;
+
+    var p1=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p1.setAttribute('d',wArcPath(WR1i,WR1o,cStart,cEnd,WGAP1));
+    p1.setAttribute('fill',WRING1_FILL);p1.setAttribute('class','seg');
+    p1.dataset.ring='1';p1.dataset.ci=ci;
+    p1.addEventListener('click',function(){wSelectCore(ci)});
+    wSegG.appendChild(p1);wAllSegs.push({el:p1,ring:1,ci:ci});
+
+    var lp=wPolar(WR1mid,cMid);
+    var lt=document.createElementNS('http://www.w3.org/2000/svg','text');
+    lt.setAttribute('x',lp.x);lt.setAttribute('y',lp.y);
+    lt.setAttribute('class','lbl r1');lt.textContent=core.n;
+    lt.dataset.ci=ci;lt.dataset.ring='1';
+    wLblG.appendChild(lt);
+    wAllLabels.push({el:lt,ring:1,ci:ci,bx:lp.x,by:lp.y});
+
+    var mc=core.mid.length;
+    core.mid.forEach(function(mid,mi){
+      var mS=cStart+mi*(WCORE_ARC/mc),mE=cStart+(mi+1)*(WCORE_ARC/mc),mM=(mS+mE)/2;
+
+      var p2=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p2.setAttribute('d',wArcPath(WR2i,WR2o,mS,mE,WGAP2));
+      p2.setAttribute('fill',WRING2_FILL);p2.setAttribute('class','seg');
+      p2.dataset.ring='2';p2.dataset.ci=ci;p2.dataset.mi=mi;
+      p2.addEventListener('click',function(){wSelectMid(ci,mi)});
+      wSegG.appendChild(p2);wAllSegs.push({el:p2,ring:2,ci:ci,mi:mi});
+
+      var mp=wPolar(WR2mid,mM);
+      var mt=document.createElementNS('http://www.w3.org/2000/svg','text');
+      mt.setAttribute('x',mp.x);mt.setAttribute('y',mp.y);
+      mt.setAttribute('class','lbl r2');mt.textContent=mid.n;
+      mt.dataset.ci=ci;mt.dataset.mi=mi;mt.dataset.ring='2';
+      wLblG.appendChild(mt);
+      wAllLabels.push({el:mt,ring:2,ci:ci,mi:mi,bx:mp.x,by:mp.y});
+
+      var lc=mid.l.length;
+      mid.l.forEach(function(leaf,li){
+        var lS=mS+li*((mE-mS)/lc),lE=mS+(li+1)*((mE-mS)/lc),lM=(lS+lE)/2;
+
+        var p3=document.createElementNS('http://www.w3.org/2000/svg','path');
+        p3.setAttribute('d',wArcPath(WR3i,WR3o,lS,lE,WGAP3));
+        p3.setAttribute('fill',WRING3_FILL);p3.setAttribute('class','seg');
+        p3.dataset.ring='3';p3.dataset.ci=ci;p3.dataset.mi=mi;p3.dataset.li=li;
+        p3.addEventListener('click',function(){wSelectLeaf(ci,mi,li)});
+        wSegG.appendChild(p3);wAllSegs.push({el:p3,ring:3,ci:ci,mi:mi,li:li});
+
+        var lfp=wPolar(WR3mid,lM);
+        var lft=document.createElementNS('http://www.w3.org/2000/svg','text');
+        lft.setAttribute('x',lfp.x);lft.setAttribute('y',lfp.y);
+        lft.setAttribute('class','lbl r3');lft.textContent=leaf;
+        lft.dataset.ci=ci;lft.dataset.mi=mi;lft.dataset.li=li;lft.dataset.ring='3';
+        wLblG.appendChild(lft);
+        wAllLabels.push({el:lft,ring:3,ci:ci,mi:mi,li:li,bx:lfp.x,by:lfp.y});
+      });
+    });
+  });
+
+  var wDot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  wDot.setAttribute('cx',WCX);wDot.setAttribute('cy',WCY);wDot.setAttribute('r','4');
+  wDot.setAttribute('fill','#f7f2e7');wDot.style.pointerEvents='none';
+  wSegG.appendChild(wDot);
+
+  var wLevel=1,wSelCore=null,wSelMid=null,wSelLeaf=null;
+  var wZoomEl=document.getElementById('zoomEl');
+  var wCrumbEl=document.getElementById('crumb');
+  var wHintEl=document.getElementById('hintBar');
+  var wConfirmBar=document.getElementById('confirmBar');
+  var wConfirmLabel=document.getElementById('confirmLabel');
+  var wConfirmBtn=document.getElementById('confirmBtn');
+
+  function wSetView(scale,fx,fy,rot){
+    wRotation=rot;
+    var tx=-scale*(fx-WCX),ty=-scale*(fy-WCY);
+    wZoomEl.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+    wsvg.style.transform='rotate('+rot+'deg)';
+    wAllLabels.forEach(function(lb){
+      lb.el.setAttribute('transform','rotate('+(-rot)+','+lb.bx+','+lb.by+')');
+    });
+  }
+
+  function wDimSegments(){
+    wAllSegs.forEach(function(s){
+      var dim=false,dim2=false,fade1=false,fade2=false;
+      if(wLevel===1){
+        if(s.ring===2) fade1=true;
+        if(s.ring===3) fade2=true;
+      }else if(wLevel===2){
+        if(s.ring===1&&s.ci!==wSelCore) dim=true;
+        if(s.ring===2&&s.ci!==wSelCore) dim=true;
+        if(s.ring===3) dim=true;
+      }else if(wLevel===3){
+        if(s.ring===1&&s.ci!==wSelCore) dim2=true;
+        if(s.ring===2&&s.ci!==wSelCore) dim2=true;
+        if(s.ring===2&&s.ci===wSelCore&&s.mi!==wSelMid) dim=true;
+        if(s.ring===3&&s.ci!==wSelCore) dim2=true;
+        if(s.ring===3&&s.ci===wSelCore&&s.mi!==wSelMid) dim=true;
+      }
+      s.el.classList.toggle('dim',dim);
+      s.el.classList.toggle('dim2',dim2);
+      s.el.classList.toggle('fade1',fade1);
+      s.el.classList.toggle('fade2',fade2);
+    });
+    wAllLabels.forEach(function(lb){
+      var dim=false,fade1=false,fade2=false;
+      if(wLevel===1){
+        if(lb.ring===2) fade1=true;
+        if(lb.ring===3) fade2=true;
+      }else if(wLevel===2){
+        if(lb.ring===1&&lb.ci!==wSelCore) dim=true;
+        if(lb.ring===2&&lb.ci!==wSelCore) dim=true;
+        if(lb.ring===3) dim=true;
+      }else if(wLevel===3){
+        if(lb.ring===1&&lb.ci!==wSelCore) dim=true;
+        if(lb.ring===2&&(lb.ci!==wSelCore||(lb.ci===wSelCore&&lb.mi!==wSelMid))) dim=true;
+        if(lb.ring===3&&(lb.ci!==wSelCore||lb.mi!==wSelMid)) dim=true;
+      }
+      lb.el.classList.toggle('dim',dim);
+      lb.el.classList.toggle('fade1',fade1);
+      lb.el.classList.toggle('fade2',fade2);
+    });
+  }
+
+  function wResetLeafColors(){
+    wAllSegs.forEach(function(s){
+      if(s.ring===3){s.el.style.filter='';s.el.setAttribute('fill',WRING3_FILL)}
+    });
+    wAllLabels.forEach(function(lb){
+      if(lb.ring===3){ lb.el.style.fill=''; lb.el.style.opacity=''; }
+    });
+  }
+
+  function goLevel1(){
+    wLevel=1;wSelCore=null;wSelMid=null;wSelLeaf=null;
+    wSetView(1.9,WCX,WCY,0);
+    wDimSegments();wUpdateCrumb();wResetLeafColors();
+    wHintEl.textContent='轻触选择';
+    wConfirmBar.classList.remove('show');
+  }
+
+  function wSelectCore(ci){
+    wLevel=2;wSelCore=ci;wSelMid=null;wSelLeaf=null;
+    var cMid=ci*WCORE_ARC+WCORE_ARC/2;
+    var rot=-cMid;
+    var fr=46;
+    var fx=WCX, fy=WCY-fr;
+    wSetView(1.55,fx,fy,rot);
+    wDimSegments();wUpdateCrumb();wResetLeafColors();
+    wHintEl.textContent='更具体一点';
+    wConfirmBar.classList.remove('show');
+  }
+
+  function wSelectMid(ci,mi){
+    wLevel=3;wSelCore=ci;wSelMid=mi;wSelLeaf=null;
+    var core=WD[ci],mc=core.mid.length;
+    var cStart=ci*WCORE_ARC;
+    var mS=cStart+mi*(WCORE_ARC/mc),mE=cStart+(mi+1)*(WCORE_ARC/mc),mM=(mS+mE)/2;
+    var rot=-mM;
+    var fr=118;
+    var fx=WCX, fy=WCY-fr;
+    wSetView(1.25,fx,fy,rot);
+    wDimSegments();wUpdateCrumb();wResetLeafColors();
+    wHintEl.textContent='最贴近的';
+    wConfirmBar.classList.remove('show');
+  }
+
+  function wSelectLeaf(ci,mi,li){
+    wSelLeaf=li;var core=WD[ci];
+    wAllSegs.forEach(function(s){
+      if(s.ring===3&&s.ci===ci&&s.mi===mi){
+        if(s.li===li){s.el.setAttribute('fill','#f2b872');s.el.style.filter=''}
+        else{s.el.setAttribute('fill',WRING3_FILL);s.el.style.filter=''}
+      }
+    });
+    wAllLabels.forEach(function(lb){
+      if(lb.ring===3&&lb.ci===ci&&lb.mi===mi){
+        lb.el.style.fill=(lb.li===li)?'#2c2110':'';
+        lb.el.style.opacity=(lb.li===li)?'1':'0.2';
+      }
+    });
+    var leaf=core.mid[mi].l[li];
+    wConfirmLabel.textContent=core.n+' · '+core.mid[mi].n+' · '+leaf;
+    wConfirmBar.classList.add('show');
+    wHintEl.textContent='';
+    wUpdateCrumb();
+  }
+
+  function wUpdateCrumb(){
+    var h='';
+    if(wLevel>=2&&wSelCore!==null)h+='<button class="crumb-btn" onclick="goLevel1()">'+WD[wSelCore].n+'</button>';
+    if(wLevel>=3&&wSelMid!==null)h+='<span class="crumb-sep">›</span><button class="crumb-btn" onclick="wSelectCore('+wSelCore+')">'+WD[wSelCore].mid[wSelMid].n+'</button>';
+    if(wSelLeaf!==null)h+='<span class="crumb-sep">›</span><span class="crumb-cur">'+WD[wSelCore].mid[wSelMid].l[wSelLeaf]+'</span>';
+    wCrumbEl.innerHTML=h;
+  }
+
+  document.getElementById('btn-back').addEventListener('click', function(){
+    if(wLevel===3) wSelectCore(wSelCore);
+    else if(wLevel===2) goLevel1();
+    else showPage('page-home');
+  });
+
+  // ========== Storage ==========
+  function getEntries() {
+    try { return JSON.parse(localStorage.getItem('emotion_entries') || '[]'); }
+    catch(e) { return []; }
+  }
+  function saveEntry(entry) {
+    const entries = getEntries();
+    entries.unshift(entry);
+    localStorage.setItem('emotion_entries', JSON.stringify(entries));
+  }
+
+  // ========== Confirm → build pending entry → Reflection Cards ==========
+  let pendingEntry = null;
+
+  wConfirmBtn.addEventListener('click', function(){
+    if(wSelCore===null||wSelMid===null||wSelLeaf===null) return;
+    const core=WD[wSelCore];
+    const leaf=core.mid[wSelMid].l[wSelLeaf];
+    pendingEntry={
+      date: new Date().toISOString(),
+      event: '', trigger: '', thoughts: '', consequence: '',
+      emotion: leaf,
+      emotionPath: core.n+' · '+core.mid[wSelMid].n+' · '+leaf
+    };
+    showPage('page-reflect');
+  });
+
+  // ========== Reflection Cards ==========
+  const reflectTrack = document.getElementById('reflect-track');
+  const reflectDots = document.querySelectorAll('.reflect-dot');
+  let reflectIndex = 0;
+
+  function resetReflect() {
+    reflectIndex = 0;
+    reflectTrack.style.transform = 'translateX(0%)';
+    document.querySelectorAll('.reflect-input').forEach(t => t.value = '');
+    document.querySelectorAll('.reflect-chip').forEach(c => c.classList.remove('picked'));
+    updateReflectDots();
+  }
+
+  function updateReflectDots() {
+    reflectDots.forEach((d, i) => {
+      d.classList.toggle('done', i < reflectIndex);
+      d.classList.toggle('current', i === reflectIndex);
+    });
+  }
+
+  // chip click → fill the textarea in the same card
+  document.querySelectorAll('.reflect-card').forEach(card => {
+    const input = card.querySelector('.reflect-input');
+    const chips = card.querySelectorAll('.reflect-chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('picked'));
+        chip.classList.add('picked');
+        input.value = chip.textContent;
+        input.focus();
+      });
+    });
+  });
+
+  // confirm click → save field, advance or finish
+  document.querySelectorAll('.reflect-confirm').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.index, 10);
+      const card = btn.closest('.reflect-card');
+      const input = card.querySelector('.reflect-input');
+      const field = input.dataset.field;
+      if (pendingEntry) pendingEntry[field] = input.value.trim();
+
+      if (idx < 3) {
+        reflectIndex = idx + 1;
+        reflectTrack.style.transform = 'translateX(-' + (reflectIndex * 25) + '%)';
+        updateReflectDots();
+      } else {
+        // last card ("安住此刻") → finalize and save
+        reflectIndex = 4;
+        updateReflectDots();
+        if (pendingEntry) {
+          saveEntry(pendingEntry);
+          pendingEntry = null;
+        }
+        showPage('page-feedback');
+      }
+    });
+  });
+
+  document.getElementById('btn-back-reflect').addEventListener('click', () => {
+    if (reflectIndex > 0) {
+      reflectIndex -= 1;
+      reflectTrack.style.transform = 'translateX(-' + (reflectIndex * 25) + '%)';
+      updateReflectDots();
+    } else {
+      showPage('page-log');
+    }
+  });
+
+  goLevel1();
+
+  // ========== Calendar ==========
+  let calendarCurrent = new Date();
+
+  function formatDateKey(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function renderCalendar() {
+    const container = document.getElementById('calendar-container');
+    if (!container) return;
+    const entries = getEntries();
+
+    const monthNames = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+    const year = calendarCurrent.getFullYear();
+    const month = calendarCurrent.getMonth();
+
+    let h = '<div class="calendar-section">';
+    h += '<div class="calendar-header">';
+    h += '<button class="calendar-nav" id="cal-prev">‹</button>';
+    h += '<div class="calendar-month">' + year + '年 ' + monthNames[month] + '</div>';
+    h += '<button class="calendar-nav" id="cal-next">›</button>';
+    h += '</div>';
+    h += '<div class="calendar-grid">';
+    ['日','一','二','三','四','五','六'].forEach(function(wd) {
+      h += '<div class="calendar-weekday">' + wd + '</div>';
+    });
+
+    const firstDay = new Date(year, month, 1);
+    const startDay = firstDay.getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayKey = formatDateKey(new Date());
+
+    const entriesByDate = {};
+    entries.forEach(function(e) {
+      const d = new Date(e.date || Date.now());
+      const key = formatDateKey(d);
+      if (!entriesByDate[key]) entriesByDate[key] = [];
+      entriesByDate[key].push(e);
+    });
+
+    for (var i = 0; i < startDay; i++) {
+      h += '<div class="calendar-day empty"></div>';
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      const dateObj = new Date(year, month, d);
+      const key = formatDateKey(dateObj);
+      const records = entriesByDate[key] || [];
+      const hasRecord = records.length > 0;
+      const isToday = key === todayKey;
+      const emoji = hasRecord ? (emojiMap[records[0].emotion] || '💭') : '';
+
+      h += '<div class="calendar-day' + (hasRecord ? ' has-record' : '') + (isToday ? ' today' : '') + '" data-date="' + key + '">';
+      h += '<span class="day-num">' + d + '</span>';
+      if (hasRecord) h += '<span class="day-emoji">' + emoji + '</span><span class="day-dot"></span>';
+      h += '</div>';
+    }
+
+    h += '</div></div>';
+    container.innerHTML = h;
+
+    document.getElementById('cal-prev').addEventListener('click', function() {
+      calendarCurrent.setMonth(calendarCurrent.getMonth() - 1);
+      renderCalendar();
+    });
+    document.getElementById('cal-next').addEventListener('click', function() {
+      calendarCurrent.setMonth(calendarCurrent.getMonth() + 1);
+      renderCalendar();
+    });
+
+    container.querySelectorAll('.calendar-day.has-record').forEach(function(cell) {
+      cell.addEventListener('click', function() {
+        const dateKey = cell.dataset.date;
+        openModal(dateKey, entriesByDate[dateKey] || []);
+      });
+    });
+  }
+
+  function openModal(dateKey, records) {
+    const overlay = document.getElementById('record-modal');
+    const body = document.getElementById('modal-body');
+    const title = document.getElementById('modal-title');
+    const [y, m, d] = dateKey.split('-');
+    title.textContent = y + '年' + parseInt(m, 10) + '月' + parseInt(d, 10) + '日';
+
+    if (records.length === 0) {
+      body.innerHTML = '<div class="modal-empty">这一天没有记录</div>';
+    } else {
+      body.innerHTML = records.map(function(e) {
+        const time = new Date(e.date || Date.now());
+        const timeStr = time.getHours().toString().padStart(2, '0') + ':' + time.getMinutes().toString().padStart(2, '0');
+        const emoji = emojiMap[e.emotion] || '💭';
+        let s = '<div class="modal-record">';
+        s += '<div class="re-emotion-line">' + emoji + ' ' + (e.emotion || '未选择') + '<span style="margin-left:auto;font-size:12px;color:#9d95bd;font-weight:400">' + timeStr + '</span></div>';
+        s += '<div class="re-label">发生了什么</div><div class="re-text">' + (e.event || '(未填写)') + '</div>';
+        s += '<div class="re-label">触发因素</div><div class="re-text">' + (e.trigger || '(未填写)') + '</div>';
+        s += '<div class="re-label">想法与行为</div><div class="re-text">' + (e.thoughts || '(未填写)') + '</div>';
+        s += '<div class="re-label">影响</div><div class="re-text">' + (e.consequence || '(未填写)') + '</div>';
+        s += '</div>';
+        return s;
+      }).join('');
+    }
+
+    overlay.classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('record-modal').classList.remove('show');
+  }
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('record-modal').addEventListener('click', function(e) {
+    if (e.target === document.getElementById('record-modal')) closeModal();
+  });
+
+  // ========== Stats ==========
+  const emojiMap = {
+    '愉悦':'😊','舒心':'😊','温暖':'🌤️','幸福':'💛','自信':'✨','成就感':'🏆','期待':'🌅','希望':'🌅',
+    '兴奋':'😲','狂喜':'😲','迷茫':'😵','不解':'😵','震撼':'😯','意外':'😯',
+    '恐慌':'😰','惊恐':'😰','紧张':'😟','心慌':'😟','无力':'😔','脆弱':'😔','忐忑':'😬','警惕':'😬',
+    '狂怒':'😠','怒火':'😠','挫败':'😤','烦躁':'😤','委屈':'😢','痛心':'😢','恼火':'😑','厌烦':'😑',
+    '排斥':'😒','抗拒':'😒','不屑':'🙄','轻蔑':'🙄','心寒':'😞','幻灭':'😞',
+    '伤心':'😢','心碎':'💔','寂寞':'😔','空虚':'😔','自责':'😓','后悔':'😓','沮丧':'😞','崩溃':'😭',
+    '惬意':'😌','从容':'😌','释怀':'🍃','豁达':'🍃','踏实':'🙏','安心':'🙏'
+  };
+
+  function renderStats() {
+    const entries = getEntries();
+    const emptyMsg = '<div class="stats-empty">还没有记录<br>每一次记录，都是看见自己的练习</div>';
+
+    const statsContainer = document.getElementById('stats-content');
+    if (statsContainer) statsContainer.innerHTML = entries.length ? '' : emptyMsg;
+
+    if (entries.length === 0) {
+      renderCalendar();
+      document.getElementById('distribution-body').innerHTML = emptyMsg;
+      document.getElementById('recent-body').innerHTML = emptyMsg;
+      return;
+    }
+
+    const counts = {};
+    entries.forEach(e => {
+      const em = e.emotion || '未选择';
+      counts[em] = (counts[em] || 0) + 1;
+    });
+    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+
+    let grid = '<div class="stats-grid">';
+    grid += '<div class="stat-card"><div class="stat-emoji">📝</div><div class="stat-label">共记录</div><div class="stat-count">'+entries.length+'</div><div class="stat-unit">次</div></div>';
+    const topEmotion = sorted[0][0];
+    const topEmoji = emojiMap[topEmotion] || '💭';
+    grid += '<div class="stat-card"><div class="stat-emoji">'+topEmoji+'</div><div class="stat-label">最常出现</div><div class="stat-count" style="font-size:20px">'+topEmotion+'</div><div class="stat-unit">'+sorted[0][1]+' 次</div></div>';
+    grid += '</div>';
+
+    let dist = '';
+    sorted.forEach(([emotion, count]) => {
+      const emoji = emojiMap[emotion] || '💭';
+      const pct = Math.round(count / entries.length * 100);
+      dist += '<div class="recent-entry"><div class="re-top"><span class="re-emotion">'+emoji+' '+emotion+'</span><span class="re-date">'+count+' 次 · '+pct+'%</span></div><div style="height:4px;background:rgba(255,255,255,0.08);border-radius:2px;margin-top:6px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--warm-glow);border-radius:2px;transition:width .5s ease"></div></div></div>';
+    });
+
+    let recent = '';
+    entries.slice(0, 5).forEach(e => {
+      const d = new Date(e.date);
+      const dateStr = (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+      const emoji = emojiMap[e.emotion] || '💭';
+      const snippet = e.event || '(未填写)';
+      recent += '<div class="recent-entry"><div class="re-top"><span class="re-emotion">'+emoji+' '+e.emotion+'</span><span class="re-date">'+dateStr+'</span></div><div class="re-event">'+snippet+'</div></div>';
+    });
+
+    document.getElementById('distribution-body').innerHTML = grid + dist;
+    document.getElementById('recent-body').innerHTML = recent;
+    renderCalendar();
+  }
+
+  // ========== Expandable chips ==========
+  function setupExpandable() {
+    ['expand-distribution', 'expand-recent'].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.querySelector('.expand-head').addEventListener('click', function() {
+        el.classList.toggle('open');
+      });
+    });
+  }
+  setupExpandable();
+
+  // ========== Clear ==========
+  document.getElementById('btn-clear').addEventListener('click', () => {
+    if (confirm('确定要清除所有情绪记录吗？')) {
+      localStorage.removeItem('emotion_entries');
+      renderStats();
+    }
+  });
+</script>
+
+</body>
+</html>
