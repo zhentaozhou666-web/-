@@ -225,6 +225,61 @@
   }
   .breathe-skip:hover { opacity: 0.9; }
 
+  /* ==================== PAGE: CHOICE AFTER BREATHING ==================== */
+  #page-choice {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--deep-navy);
+    padding: 0 32px;
+    text-align: center;
+    z-index: 100;
+  }
+  .choice-top {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .choice-question {
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 20px;
+    color: var(--mist);
+    letter-spacing: 2px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .choice-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 280px;
+  }
+  .choice-btn {
+    appearance: none; border: none; cursor: pointer;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .choice-btn:active { transform: scale(0.97); }
+  .choice-btn.primary {
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110;
+    box-shadow: 0 8px 24px -6px rgba(242,184,114,0.45);
+  }
+  .choice-btn.secondary {
+    background: transparent;
+    color: var(--mist);
+    border: 1.5px solid rgba(205,198,230,0.35);
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.1);
+  }
+
   /* ==================== PAGE 2: EMOTION LOG (shared header styles) ==================== */
   .back-btn {
     appearance: none; border: none; background: none; cursor: pointer;
@@ -309,6 +364,100 @@
     height: 1px;
     background: rgba(205,198,230,0.2);
     margin: 20px auto 28px;
+  }
+
+  /* ===== CHAT PROMPT + BUTTON ===== */
+  .fb-chat-prompt { text-align: center; padding: 0 24px; }
+  .fb-chat-question {
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 17px; color: var(--mist);
+    letter-spacing: 1.5px; margin-bottom: 20px;
+  }
+  .fb-chat-btn {
+    appearance: none; border: none; cursor: pointer;
+    padding: 16px 44px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110; font-size: 15px; font-weight: 600; font-family: inherit;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px -6px rgba(242,184,114,0.45);
+    transition: transform .2s;
+  }
+  .fb-chat-btn:active { transform: scale(0.97); }
+
+  /* ===== CHAT PAGE ===== */
+  #page-chat {
+    flex-direction: column;
+    background: radial-gradient(120% 65% at 50% 0%, var(--twilight-2) 0%, var(--twilight) 38%, var(--deep-navy) 78%);
+  }
+  .chat-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px 0;
+  }
+  .chat-messages {
+    flex: 1; overflow-y: auto;
+    padding: 20px 20px 12px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .chat-bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14.5px; line-height: 1.6;
+    letter-spacing: .3px;
+    animation: bubble-in .3s ease;
+  }
+  @keyframes bubble-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-bubble.ai {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(205,198,230,0.12);
+    color: var(--mist);
+    border-bottom-left-radius: 6px;
+  }
+  .chat-bubble.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110;
+    border-bottom-right-radius: 6px;
+  }
+  .chat-bubble.typing {
+    color: var(--mist-dim); font-style: italic;
+  }
+  .chat-input-bar {
+    display: flex; gap: 10px;
+    padding: 12px 20px 24px;
+    border-top: 1px solid rgba(205,198,230,0.1);
+  }
+  .chat-input {
+    flex: 1;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(205,198,230,0.16);
+    border-radius: 14px;
+    color: var(--mist); font-size: 14px; font-family: inherit;
+  }
+  .chat-input:focus {
+    outline: none;
+    border-color: var(--warm-glow);
+    box-shadow: 0 0 0 3px rgba(242,184,114,0.15);
+  }
+  .chat-send {
+    appearance: none; border: none; cursor: pointer;
+    padding: 12px 20px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110; font-size: 14px; font-weight: 600; font-family: inherit;
+  }
+  .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
+  .chat-limit-msg {
+    text-align: center;
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 14px; color: var(--mist);
+    letter-spacing: 1px; line-height: 1.7;
+    padding: 16px 28px 8px;
+    opacity: 0.85;
   }
 
   .fb-stats { padding: 0 24px 40px; }
@@ -695,9 +844,180 @@
   .confirm-btn:active{transform:scale(.97)}
 
   /* ==================== PAGE: REFLECTION CARDS ==================== */
-  #page-reflect {
+  #page-reflect, #page-help-qa {
     flex-direction: column;
     background: radial-gradient(120% 65% at 50% 0%, var(--twilight-2) 0%, var(--twilight) 38%, var(--deep-navy) 78%);
+  }
+
+  /* ==================== INTENSITY POPUP ==================== */
+  .intensity-overlay {
+    position: fixed; inset: 0;
+    background: rgba(12,10,28,0.68);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 2000;
+  }
+  .intensity-overlay.show { opacity: 1; pointer-events: auto; }
+  .intensity-card {
+    width: 100%; max-width: 420px;
+    background: #2c294d;
+    border: 1px solid rgba(205,198,230,0.12);
+    border-radius: 24px 24px 0 0;
+    padding: 28px 26px 34px;
+    text-align: center;
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.35);
+    transform: translateY(24px);
+    transition: transform .35s cubic-bezier(.4,0,.12,1);
+  }
+  .intensity-overlay.show .intensity-card { transform: translateY(0); }
+  .intensity-emotion {
+    font-size: 28px; font-weight: 700; color: var(--warm-glow);
+    letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .intensity-question {
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 15px; color: var(--mist); letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+  .intensity-track { margin-bottom: 12px; }
+  .intensity-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 8px; border-radius: 4px;
+    background: rgba(205,198,230,0.18);
+    outline: none; margin-bottom: 10px;
+  }
+  .intensity-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--warm-glow);
+    box-shadow: 0 0 0 4px rgba(242,184,114,0.25);
+    cursor: pointer; border: none;
+    margin-top: -8px;
+  }
+  .intensity-slider::-moz-range-thumb {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--warm-glow); border: none;
+    box-shadow: 0 0 0 4px rgba(242,184,114,0.25);
+    cursor: pointer;
+  }
+  .intensity-slider::-webkit-slider-runnable-track {
+    height: 8px; border-radius: 4px;
+    background: transparent;
+  }
+  .intensity-labels {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--mist-dim); padding: 0 2px;
+  }
+  .intensity-value {
+    font-size: 42px; font-weight: 700; color: var(--warm-glow);
+    margin: 18px 0 26px; line-height: 1;
+  }
+  .intensity-confirm {
+    appearance: none; border: none; cursor: pointer;
+    width: 100%; padding: 15px 20px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110; font-size: 15px; font-weight: 600; font-family: inherit;
+    letter-spacing: 1px;
+  }
+  .intensity-confirm:active { filter: brightness(1.05); }
+
+  /* ==================== PAGE: AI SEARCHING ==================== */
+  #page-apikey {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--deep-navy);
+    padding: 0 28px;
+    text-align: center;
+  }
+  .search-orb-wrap {
+    width: 140px; height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 32px; position: relative;
+  }
+  .search-orb {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 38%, var(--warm-glow) 0%, #e79a5b 60%, rgba(231,154,91,0) 100%);
+    box-shadow: 0 0 40px 12px rgba(242,184,114,0.3), 0 0 80px 28px rgba(231,154,91,0.12);
+    animation: breathe-search 3.4s ease-in-out infinite;
+  }
+  .search-ring {
+    position: absolute; width: 138px; height: 138px;
+    border-radius: 50%;
+    border: 1px solid rgba(242,184,114,0.25);
+  }
+  @keyframes breathe-search {
+    0%, 100% { transform: scale(0.82); }
+    50% { transform: scale(1.1); }
+  }
+  .search-text {
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 19px; color: var(--mist);
+    letter-spacing: 2px;
+  }
+  .search-error {
+    margin-top: 20px; font-size: 13px; color: #ff8a8a;
+    line-height: 1.6;
+  }
+  .search-retry {
+    margin-top: 20px;
+    appearance: none; border: none; cursor: pointer;
+    padding: 12px 28px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110; font-size: 14px; font-weight: 600; font-family: inherit;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-orb { animation: none; transform: scale(0.96); }
+  }
+
+  /* ==================== PAGE: AI CONFIRM ==================== */
+  #page-ai-confirm {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--deep-navy);
+    padding: 0 28px;
+    text-align: center;
+  }
+  .ai-confirm-top {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .ai-confirm-card {
+    width: 100%;
+    max-width: 320px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(205,198,230,0.12);
+    border-radius: 22px;
+    padding: 36px 28px;
+    margin-top: 50px;
+  }
+  .ai-confirm-label {
+    font-family: 'Songti SC','STSong', serif;
+    font-size: 16px;
+    color: var(--mist);
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+  .ai-confirm-emotion {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--warm-glow);
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+    line-height: 1.3;
+  }
+  .ai-confirm-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
   }
   .reflect-header {
     display: flex; align-items: center; gap: 14px;
@@ -763,13 +1083,62 @@
     border-color: transparent;
     font-weight: 600;
   }
+
+  /* ===== TAG CATEGORIES ===== */
+  .tag-categories {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tag-cat {
+    appearance: none; border: none; cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px; font-family: inherit;
+    color: var(--mist);
+    background: rgba(255,255,255,0.06);
+    border: 1.3px solid rgba(205,198,230,0.18);
+    transition: all .2s ease;
+    white-space: nowrap;
+  }
+  .tag-cat:hover { border-color: rgba(242,184,114,0.4); }
+  .tag-cat.active {
+    background: linear-gradient(135deg, var(--warm-glow) 0%, #e79a5b 100%);
+    color: #2c2110;
+    border-color: transparent;
+  }
+  .tag-subcategories {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    margin-bottom: 14px;
+    animation: tagFadeIn .3s ease;
+  }
+  @keyframes tagFadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tag-sub {
+    appearance: none; border: none; cursor: pointer;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px; font-family: inherit;
+    color: var(--mist-dim);
+    background: rgba(255,255,255,0.04);
+    border: 1.2px solid rgba(205,198,230,0.14);
+    transition: all .2s ease;
+    line-height: 1.4;
+  }
+  .tag-sub:hover { border-color: rgba(242,184,114,0.35); color: var(--mist); }
+  .tag-sub.active {
+    background: rgba(242,184,114,0.18);
+    color: var(--warm-glow);
+    border-color: rgba(242,184,114,0.4);
+  }
   .reflect-input {
     flex: 1;
     width: 100%;
     min-height: 110px;
     border: 1.5px solid rgba(205,198,230,0.18);
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 14px 16px 44px 16px;
     font-size: 14.5px; line-height: 1.7;
     font-family: inherit;
     color: var(--mist);
@@ -797,11 +1166,7 @@
     width: 100%;
   }
   .reflect-confirm:active { transform: scale(0.97); box-shadow: 0 4px 14px -4px rgba(242,184,114,0.45); }
-  .reflect-confirm.final-confirm {
-    background: linear-gradient(135deg, #cdc6e6 0%, #9d95bd 100%);
-    color: #211d3d;
-    box-shadow: 0 8px 22px -6px rgba(157,149,189,0.5);
-  }
+
 
   /* ==================== REDUCED MOTION ==================== */
   @media (prefers-reduced-motion: reduce) {
@@ -852,13 +1217,23 @@
     <button class="breathe-skip" id="breathe-skip">跳过</button>
   </div>
 
+  <!-- ===== PAGE: CHOICE AFTER BREATHING ===== -->
+  <div class="page" id="page-choice">
+    <div class="stars" id="stars-choice"></div>
+    <div class="choice-top"><div class="mini-orb"></div></div>
+    <div class="choice-question">此刻，你的心理感受是？</div>
+    <div class="choice-btns">
+      <button class="choice-btn primary" id="choice-confirmed">我已经知道了</button>
+      <button class="choice-btn secondary" id="choice-help">帮我找到我的情绪</button>
+    </div>
+  </div>
+
   <!-- ===== PAGE 2: EMOTION WHEEL ===== -->
   <div class="page" id="page-log">
     <div class="wheel-top-section">
       <div class="wheel-top-nav">
         <button class="wheel-top-back" id="btn-back">←</button>
         <span class="wheel-top-nav-title">情绪轮盘</span>
-        <div class="wheel-top-info">i</div>
       </div>
       <div class="wheel-eyebrow">识别你此刻的状态</div>
       <div class="wheel-headline">此刻，你真正的感受是什么？</div>
@@ -878,6 +1253,65 @@
     </div>
   </div>
 
+  <!-- ===== PAGE: HELP Q&A ===== -->
+  <div class="page" id="page-help-qa">
+    <div class="stars" id="stars-help-qa"></div>
+    <div class="reflect-header">
+      <button class="back-btn" id="btn-back-help-qa">←</button>
+      <div class="mini-orb"></div>
+      <span class="log-header-title">帮我找情绪</span>
+    </div>
+    <div class="reflect-progress" id="help-qa-progress">
+      <div class="reflect-dot"></div>
+      <div class="reflect-dot"></div>
+    </div>
+    <div class="reflect-viewport">
+      <div class="reflect-track" id="help-qa-track">
+        <div class="reflect-card">
+          <div class="reflect-question">发生了什么事？</div>
+          <div class="tag-categories" id="tag-categories"></div>
+          <div class="tag-subcategories" id="tag-subcategories" style="display:none"></div>
+          <textarea class="reflect-input help-qa-input" data-field="event" placeholder="简单描述一下刚才发生的事……"></textarea>
+          <button class="reflect-confirm" data-index="0">确认</button>
+        </div>
+        <div class="reflect-card">
+          <div class="reflect-question">你的身体现在有什么感觉？</div>
+          <div class="tag-categories" id="body-tag-categories"></div>
+          <div class="tag-subcategories" id="body-tag-subcategories" style="display:none"></div>
+          <textarea class="reflect-input help-qa-input" data-field="body" placeholder="比如：胸口发闷、肩膀紧绷、心跳加快……"></textarea>
+          <button class="reflect-confirm" data-index="1">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: AI CONFIRM ===== -->
+  <div class="page" id="page-ai-confirm">
+    <div class="stars" id="stars-ai-confirm"></div>
+    <div class="ai-confirm-top"><div class="mini-orb"></div></div>
+    <div class="ai-confirm-card">
+      <div class="ai-confirm-label">你现在的感受是</div>
+      <div class="ai-confirm-emotion" id="ai-emotion-display">--</div>
+      <div class="ai-confirm-label" style="margin-top:-24px;margin-bottom:0">吗？</div>
+      <div class="ai-confirm-btns">
+        <button class="choice-btn primary" id="ai-confirm-yes">是</button>
+        <button class="choice-btn secondary" id="ai-confirm-no">否</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE: AI SEARCHING ===== -->
+  <div class="page" id="page-apikey">
+    <div class="stars" id="stars-apikey"></div>
+    <div class="search-orb-wrap">
+      <div class="search-ring"></div>
+      <div class="search-orb"></div>
+    </div>
+    <div class="search-text" id="search-text">寻找情绪中</div>
+    <div class="search-error" id="ai-error-msg" style="display:none"></div>
+    <button class="search-retry" id="ai-retry" style="display:none">重试</button>
+  </div>
+
   <!-- ===== PAGE: REFLECTION CARDS ===== -->
   <div class="page" id="page-reflect">
     <div class="stars" id="stars-reflect"></div>
@@ -886,31 +1320,10 @@
       <div class="mini-orb"></div>
       <span class="log-header-title">静静写下</span>
     </div>
-    <div class="reflect-progress" id="reflect-progress">
-      <div class="reflect-dot"></div>
-      <div class="reflect-dot"></div>
-      <div class="reflect-dot"></div>
-      <div class="reflect-dot"></div>
-    </div>
-
     <div class="reflect-viewport">
       <div class="reflect-track" id="reflect-track">
 
-        <!-- Card 1: 情绪事件 -->
-        <div class="reflect-card">
-          <div class="reflect-question">发生了什么事？</div>
-          <div class="reflect-chips">
-            <button class="reflect-chip">工作</button>
-            <button class="reflect-chip">家庭</button>
-            <button class="reflect-chip">人际关系</button>
-            <button class="reflect-chip">健康</button>
-            <button class="reflect-chip">独处时刻</button>
-          </div>
-          <textarea class="reflect-input" data-field="event" placeholder="写下让你有情绪的这件事……"></textarea>
-          <button class="reflect-confirm" data-index="0">确认</button>
-        </div>
-
-        <!-- Card 2: 情绪开关 -->
+        <!-- Card 1: 情绪开关 -->
         <div class="reflect-card">
           <div class="reflect-question">什么人、什么事，触发了我的情绪？</div>
           <div class="reflect-chips">
@@ -921,35 +1334,7 @@
             <button class="reflect-chip">游玩</button>
           </div>
           <textarea class="reflect-input" data-field="trigger" placeholder="写下触发这份情绪的人或事……"></textarea>
-          <button class="reflect-confirm" data-index="1">确认</button>
-        </div>
-
-        <!-- Card 3: 想法行为 -->
-        <div class="reflect-card">
-          <div class="reflect-question">脑子里闪过什么念头？说了什么，做了什么？</div>
-          <div class="reflect-chips">
-            <button class="reflect-chip">沉默不语</button>
-            <button class="reflect-chip">忍不住争吵</button>
-            <button class="reflect-chip">选择回避</button>
-            <button class="reflect-chip">说了出来</button>
-            <button class="reflect-chip">假装没事</button>
-          </div>
-          <textarea class="reflect-input" data-field="thoughts" placeholder="写下当时的念头和反应……"></textarea>
-          <button class="reflect-confirm" data-index="2">确认</button>
-        </div>
-
-        <!-- Card 4: 行为后果 -->
-        <div class="reflect-card">
-          <div class="reflect-question">这带来了什么影响？</div>
-          <div class="reflect-chips">
-            <button class="reflect-chip">关系紧张</button>
-            <button class="reflect-chip">心情低落</button>
-            <button class="reflect-chip">更加疏远</button>
-            <button class="reflect-chip">需要时间恢复</button>
-            <button class="reflect-chip">影响不大</button>
-          </div>
-          <textarea class="reflect-input" data-field="consequence" placeholder="写下这带来的影响……"></textarea>
-          <button class="reflect-confirm final-confirm" data-index="3">安住此刻</button>
+          <button class="reflect-confirm" data-index="0">确认</button>
         </div>
 
       </div>
@@ -960,7 +1345,6 @@
   <div class="page" id="page-feedback">
     <div class="stars" id="stars-fb"></div>
     <div class="fb-header">
-      <button class="back-btn" id="btn-back-fb">←</button>
       <div class="mini-orb"></div>
       <span class="log-header-title">安住此刻</span>
     </div>
@@ -985,11 +1369,21 @@
       </div>
     </div>
     <div class="fb-divider"></div>
-    <div class="fb-calendar-wrap">
-      <div class="fb-stats-title">🌿 情绪回看</div>
-      <div id="calendar-container"></div>
+    <div class="fb-chat-prompt">
+      <div class="fb-chat-question">还想再聊聊吗？</div>
+      <button class="fb-chat-btn" id="btn-open-chat">与情绪温柔共处</button>
     </div>
+    <div class="fb-divider"></div>
     <div class="fb-stats">
+      <div class="expandable" id="expand-calendar">
+        <div class="expand-head">
+          <span>情绪回看</span>
+          <span class="expand-arrow">▾</span>
+        </div>
+        <div class="expand-body" id="calendar-expand-body">
+          <div id="calendar-container"></div>
+        </div>
+      </div>
       <div class="expandable" id="expand-distribution">
         <div class="expand-head">
           <span>情绪分布</span>
@@ -1011,6 +1405,22 @@
     </div>
   </div>
 
+  <!-- ===== PAGE: CHAT ===== -->
+  <div class="page" id="page-chat">
+    <div class="stars" id="stars-chat"></div>
+    <div class="chat-header">
+      <button class="back-btn" id="btn-back-chat">←</button>
+      <div class="mini-orb"></div>
+      <span class="log-header-title">温柔对话</span>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div class="chat-limit-msg" id="chat-limit-msg" style="display:none">今天已经陪伴了两次，剩下的留给自己慢慢消化吧。明天再来聊聊。</div>
+    <div class="chat-input-bar">
+      <input type="text" class="chat-input" id="chat-input" placeholder="写下你想说的……">
+      <button class="chat-send" id="chat-send">发送</button>
+    </div>
+  </div>
+
 </div>
 
 <!-- ===== RECORD MODAL ===== -->
@@ -1021,6 +1431,20 @@
       <button class="modal-close" id="modal-close">×</button>
     </div>
     <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ===== INTENSITY POPUP ===== -->
+<div class="intensity-overlay" id="intensity-overlay">
+  <div class="intensity-card">
+    <div class="intensity-emotion" id="intensity-emotion">委屈</div>
+    <div class="intensity-question">这份感受，有多强烈？</div>
+    <div class="intensity-track">
+      <input type="range" min="0" max="10" value="5" step="1" class="intensity-slider" id="intensity-slider">
+      <div class="intensity-labels"><span>几乎没有</span><span>非常强烈</span></div>
+    </div>
+    <div class="intensity-value" id="intensity-value">5</div>
+    <button class="intensity-confirm" id="intensity-confirm">确定</button>
   </div>
 </div>
 
@@ -1041,6 +1465,9 @@
   makeStars('stars', 22);
   makeStars('stars-fb', 18);
   makeStars('stars-reflect', 16);
+  makeStars('stars-help-qa', 18);
+  makeStars('stars-ai-confirm', 18);
+  makeStars('stars-apikey', 18);
 
   // ========== Navigation ==========
   function showPage(id) {
@@ -1055,12 +1482,11 @@
       target.scrollTop = 0;
       if (id === 'page-feedback') renderStats();
       if (id === 'page-log') goLevel1();
-      if (id === 'page-reflect') resetReflect();
+      if (id === 'page-help-qa') resetHelpQa();
     }, 300);
   }
 
   document.getElementById('btn-back').addEventListener('click', () => showPage('page-home'));
-  document.getElementById('btn-back-fb').addEventListener('click', () => showPage('page-home'));
   document.getElementById('btn-home-fb').addEventListener('click', () => showPage('page-home'));
 
   // ========== Breathing Transition ==========
@@ -1123,7 +1549,7 @@
             text.classList.remove('visible');
             count.classList.remove('visible');
             breatheTimeout = setTimeout(() => {
-              if (!breatheSkipped) showPage('page-log');
+              if (!breatheSkipped) showPage('page-help-qa');
             }, 800);
           }
         }, 3200);
@@ -1139,11 +1565,19 @@
   function skipBreathing() {
     breatheSkipped = true;
     if (breatheTimeout) clearTimeout(breatheTimeout);
-    showPage('page-log');
+    showPage('page-help-qa');
   }
 
   document.getElementById('btn-start').addEventListener('click', startBreathing);
   document.getElementById('breathe-skip').addEventListener('click', skipBreathing);
+  document.getElementById('choice-confirmed').addEventListener('click', () => {
+    showPage('page-log');
+  });
+  document.getElementById('choice-help').addEventListener('click', () => {
+    runAiWheelFlow();
+  });
+  makeStars('stars-choice', 20);
+  makeStars('stars-chat', 18);
 
   // ========== EMOTION WHEEL ==========
   var WD=[
@@ -1446,6 +1880,399 @@
     localStorage.setItem('emotion_entries', JSON.stringify(entries));
   }
 
+  // ========== Help Q&A + AI Emotion Flow ==========
+  let helpAnswers = { event: '', body: '' };
+  let aiExcluded = [];
+  let aiResult = null;
+  let aiLoading = false;
+
+  function buildSystemPrompt(excludeList) {
+    const wheelJson = JSON.stringify({
+      快乐: { 满足: ['愉悦','舒心'], 感恩: ['温暖','幸福'], 自豪: ['自信','成就感'], 乐观: ['期待','希望'] },
+      惊讶: { 激动: ['兴奋','狂喜'], 困惑: ['迷茫','不解'], 震惊: ['震撼','意外'] },
+      恐惧: { 害怕: ['恐慌','惊恐'], 焦虑: ['紧张','心慌'], 无助: ['无力','脆弱'], 不安: ['忐忑','警惕'] },
+      愤怒: { 暴怒: ['狂怒','怒火'], 受挫: ['挫败','烦躁'], 被伤害: ['委屈','痛心'], 不满: ['恼火','厌烦'] },
+      厌恶: { 反感: ['排斥','抗拒'], 鄙视: ['不屑','轻蔑'], 失望: ['心寒','幻灭'] },
+      悲伤: { 难过: ['伤心','心碎'], 孤独: ['寂寞','空虚'], 内疚: ['自责','后悔'], 绝望: ['沮丧','崩溃'] },
+      平静: { 放松: ['惬意','从容'], 释然: ['释怀','豁达'], 安定: ['踏实','安心'] }
+    }, null, 2);
+    const excludeText = excludeList && excludeList.length
+      ? ` 必须排除这些已选过的词：${excludeList.map(e => e[2]).join('、')}，换一个不同的。`
+      : '';
+    return `You are an emotion-matching assistant. Given the user's description, pick the single best emotion from the fixed vocabulary below. Return ONLY a JSON object with no markdown, no explanation, exactly in this format: {"core":"...","mid":"...","leaf":"..."}. The core, mid, and leaf must exist in the vocabulary.${excludeText}
+
+Vocabulary (Chinese):
+${wheelJson}`;
+  }
+
+  function buildUserMessage() {
+    return `发生了什么事：${helpAnswers.event || '(未填写)'}
+身体感觉：${helpAnswers.body || '(未填写)'}`;
+  }
+
+  async function callProxyEmotion(excludeList) {
+    const res = await fetch('https://emotionpp-proxy-yptjqnceab.cn-hangzhou.fcapp.run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemPrompt: buildSystemPrompt(excludeList),
+        userMessage: buildUserMessage()
+      })
+    });
+    const proxyText = await res.text();
+    if (!res.ok) throw new Error('Proxy error ' + res.status + ': ' + proxyText);
+    const proxyData = JSON.parse(proxyText);
+    const innerText = proxyData.choices && proxyData.choices[0] && proxyData.choices[0].message && proxyData.choices[0].message.content ? proxyData.choices[0].message.content : JSON.stringify(proxyData);
+    const match = innerText.match(/\{[\s\S]*?\}/);
+    if (!match) throw new Error('No JSON in response');
+    return JSON.parse(match[0]);
+  }
+  const helpQaTrack = document.getElementById('help-qa-track');
+  const helpQaProgress = document.getElementById('help-qa-progress');
+  let helpQaIndex = 0;
+
+  // ========== Event Tag Categories ==========
+  const TAG_DATA = [
+    { cat: '亲子关系问题', subs: ['孩子成绩不理想','孩子考试失利','辅导作业时频繁冲突，耐心耗尽','报班择校分歧','孩子抗拒学习','对比别人家孩子，内心落差大','担心孩子未来发展，过度焦虑','老师频繁反馈孩子在校问题'] },
+    { cat: '亲密关系问题', subs: ['和伴侣吵架','被伴侣忽视','不被伴侣理解','遭遇伴侣冷暴力','被伴侣否定','对伴侣期待落空','与伴侣分手/离异','伴侣失信、三观不合','亲密需求不被满足','暗恋无果、表白被拒、陷入情感内耗'] },
+    { cat: '原生家庭问题', subs: ['父母指责打压','父母不理解、控制管束','父母偏心、沟通争吵','父母不认可我的选择','亲人身体不适、和长辈观念冲突','家庭重担压身、不被家人心疼体谅'] },
+    { cat: '职场工作问题', subs: ['工作量超负荷','无偿加班、长期内耗','领导批评否定','被同事排挤孤立','同事甩锅','方案不被认可','升职落空','职场竞争焦虑','害怕出错、求职失败','薪资待遇不满意','被迫承担额外工作'] },
+    { cat: '人际关系问题', subs: ['朋友失信','被好友疏远','付出不被珍惜','当众尴尬、被他人调侃挖苦','社交应酬疲惫','害怕与人打交道','与人产生误会、沟通产生矛盾'] },
+    { cat: '自我关系问题', subs: ['考试失利','学习进度停滞','努力无回报','自我目标未完成','做事半途而废','对比他人产生落差、怀疑自身能力','长期坚持却看不到结果'] }
+  ];
+
+  const BODY_TAG_DATA = [
+    { cat: '头部/头脑', subs: ['太阳穴紧绷','持续性头痛','脑袋昏沉发涨','脑子一片空白','头晕眩晕','眼眶酸胀发热','忍不住想哭','眼睛干涩紧绷'] },
+    { cat: '面部/喉咙', subs: ['牙关紧咬','下颌酸痛','面部发烫发红','喉咙发紧堵塞','嗓子干涩、吞咽困难'] },
+    { cat: '胸腔/呼吸', subs: ['心跳急剧加速','胸口沉重发堵','胸口刺痛','呼吸急促气短','浅浅喘气、胸口发凉','心口发闷','喘不上气','胸腔紧绷'] },
+    { cat: '背部/肩颈', subs: ['双肩僵硬紧绷','颈部酸痛发硬','后背沉重发凉','腰背酸胀发紧','全身背部僵硬'] },
+    { cat: '腹部/肠胃', subs: ['胃部紧缩绞痛','胃胀、恶心反胃','小腹坠胀发凉','毫无食欲'] },
+    { cat: '四肢/手脚', subs: ['手心大量出汗','手脚冰凉发麻','拳头不自觉攥紧','指尖紧绷发抖','四肢发软无力','双腿沉重想跺脚'] },
+    { cat: '全身紧绷', subs: ['浑身轻微颤抖','坐立不安','身体紧绷僵硬','燥热发汗','浑身虚脱无力','身体轻飘飘','肌肉持续紧绷','浑身提不起力气'] },
+    { cat: '放松舒展', subs: ['呼吸平缓悠长','心口舒展温暖','肩膀自然下沉放松','全身柔软舒展','头部轻盈无负担','四肢松弛','身心通透'] }
+  ];
+
+  let activeTagCat = null;
+
+  function renderTagCategories(catContainerId, subContainerId, data, field) {
+    const container = document.getElementById(catContainerId);
+    if (!container) return;
+    container.innerHTML = '';
+    let activeIdx = null;
+    data.forEach((item, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'tag-cat';
+      btn.textContent = item.cat;
+      btn.addEventListener('click', () => {
+        if (activeIdx === i) {
+          activeIdx = null;
+          btn.classList.remove('active');
+          document.getElementById(subContainerId).style.display = 'none';
+          document.getElementById(subContainerId).innerHTML = '';
+          return;
+        }
+        activeIdx = i;
+        container.querySelectorAll('.tag-cat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const input = document.querySelector('#page-help-qa .help-qa-input[data-field="' + field + '"]');
+        if (input && !input.value.trim()) input.value = item.cat;
+        renderTagSubcategories(subContainerId, data, i, field);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderTagSubcategories(subContainerId, data, catIndex, field) {
+    const subContainer = document.getElementById(subContainerId);
+    if (!subContainer) return;
+    subContainer.innerHTML = '';
+    subContainer.style.display = 'flex';
+    const subs = data[catIndex].subs;
+    subs.forEach((sub) => {
+      const btn = document.createElement('button');
+      btn.className = 'tag-sub';
+      btn.textContent = sub;
+      btn.addEventListener('click', () => {
+        subContainer.querySelectorAll('.tag-sub').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const input = document.querySelector('#page-help-qa .help-qa-input[data-field="' + field + '"]');
+        if (input) input.value = sub;
+      });
+      subContainer.appendChild(btn);
+    });
+  }
+
+  function resetHelpQa() {
+    helpQaIndex = 0;
+    if (helpQaTrack) helpQaTrack.style.transform = 'translateX(0%)';
+    document.querySelectorAll('#page-help-qa .help-qa-input').forEach(t => t.value = '');
+    helpAnswers = { event: '', body: '' };
+    aiExcluded = [];
+    aiResult = null;
+    activeTagCat = null;
+    ['tag-subcategories', 'body-tag-subcategories'].forEach(function(id) {
+      const sc = document.getElementById(id);
+      if (sc) { sc.innerHTML = ''; sc.style.display = 'none'; }
+    });
+    ['tag-categories', 'body-tag-categories'].forEach(function(id) {
+      const cc = document.getElementById(id);
+      if (cc) cc.querySelectorAll('.tag-cat').forEach(b => b.classList.remove('active'));
+    });
+    updateHelpQaDots();
+  }
+
+  function updateHelpQaDots() {
+    helpQaProgress.querySelectorAll('.reflect-dot').forEach((d, i) => {
+      d.classList.toggle('done', i < helpQaIndex);
+      d.classList.toggle('current', i === helpQaIndex);
+    });
+  }
+
+  // Advance help-qa cards on confirm
+  document.querySelectorAll('#page-help-qa .reflect-confirm').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const idx = parseInt(btn.dataset.index, 10);
+      const card = btn.closest('.reflect-card');
+      const input = card.querySelector('.help-qa-input');
+      const field = input.dataset.field;
+      helpAnswers[field] = input.value.trim();
+      if (idx < 1) {
+        helpQaIndex = idx + 1;
+        helpQaTrack.style.transform = 'translateX(-' + (helpQaIndex * 25) + '%)';
+        updateHelpQaDots();
+      } else {
+        showPage('page-choice');
+      }
+    });
+  });
+  document.getElementById('btn-back-help-qa').addEventListener('click', function(){
+    if (helpQaIndex > 0) {
+      helpQaIndex -= 1;
+      helpQaTrack.style.transform = 'translateX(-' + (helpQaIndex * 25) + '%)';
+      updateHelpQaDots();
+    } else {
+      showPage('page-home');
+    }
+  });
+
+  // Find the ci/mi/li indices for a given core/mid/leaf path
+  function findPathIndices(core, mid, leaf) {
+    for (var ci = 0; ci < WD.length; ci++) {
+      if (WD[ci].n !== core) continue;
+      for (var mi = 0; mi < WD[ci].mid.length; mi++) {
+        if (WD[ci].mid[mi].n !== mid) continue;
+        for (var li = 0; li < WD[ci].mid[mi].l.length; li++) {
+          if (WD[ci].mid[mi].l[li] === leaf) return { ci: ci, mi: mi, li: li };
+        }
+      }
+    }
+    return null;
+  }
+
+  // Ask AI (via proxy) to pick an emotion; fall back to local keyword matching on failure.
+  async function callAiEmotion() {
+    try {
+      const result = await callProxyEmotion(aiExcluded);
+      if (result && result.core && result.mid && result.leaf) {
+        const isExcluded = aiExcluded.some(function(ex){
+          return ex[0] === result.core && ex[1] === result.mid && ex[2] === result.leaf;
+        });
+        if (!isExcluded) {
+          const idx = findPathIndices(result.core, result.mid, result.leaf);
+          if (idx) return { core: result.core, mid: result.mid, leaf: result.leaf, ci: idx.ci, mi: idx.mi, li: idx.li };
+        }
+      }
+    } catch (e) {
+      console.warn('Proxy AI failed, falling back to local:', e);
+    }
+    const text = (helpAnswers.event + ' ' + helpAnswers.body).toLowerCase();
+    const keywordMap = [
+      { words: ['开心','高兴','快乐','喜悦','愉快','欢乐'], path: ['快乐','满足','愉悦'] },
+      { words: ['舒服','舒畅','舒心','满足'], path: ['快乐','满足','舒心'] },
+      { words: ['温暖','感恩','感谢','感动'], path: ['快乐','感恩','温暖'] },
+      { words: ['幸福','幸运','美满'], path: ['快乐','感恩','幸福'] },
+      { words: ['自信','自豪','骄傲','成就感'], path: ['快乐','自豪','成就感'] },
+      { words: ['期待','盼望','希望'], path: ['快乐','乐观','期待'] },
+      { words: ['兴奋','激动','狂喜'], path: ['惊讶','激动','兴奋'] },
+      { words: ['迷茫','困惑','不知所措'], path: ['惊讶','困惑','迷茫'] },
+      { words: ['震惊','震撼','意外'], path: ['惊讶','震惊','震撼'] },
+      { words: ['害怕','恐慌','惊恐','恐惧'], path: ['恐惧','害怕','恐慌'] },
+      { words: ['焦虑','紧张','心慌','不安'], path: ['恐惧','焦虑','紧张'] },
+      { words: ['无力','无助','脆弱'], path: ['恐惧','无助','无力'] },
+      { words: ['忐忑','警惕','警觉'], path: ['恐惧','不安','忐忑'] },
+      { words: ['愤怒','狂怒','怒火','生气'], path: ['愤怒','暴怒','狂怒'] },
+      { words: ['挫败','烦躁','挫败感','急躁'], path: ['愤怒','受挫','烦躁'] },
+      { words: ['委屈','痛心','受伤'], path: ['愤怒','被伤害','委屈'] },
+      { words: ['恼火','不满','厌烦'], path: ['愤怒','不满','恼火'] },
+      { words: ['反感','排斥','抗拒'], path: ['厌恶','反感','排斥'] },
+      { words: ['不屑','轻蔑','鄙视'], path: ['厌恶','鄙视','不屑'] },
+      { words: ['心寒','失望','幻灭'], path: ['厌恶','失望','心寒'] },
+      { words: ['伤心','难过','心碎'], path: ['悲伤','难过','伤心'] },
+      { words: ['孤独','寂寞','空虚'], path: ['悲伤','孤独','寂寞'] },
+      { words: ['自责','后悔','内疚'], path: ['悲伤','内疚','自责'] },
+      { words: ['绝望','崩溃','沮丧'], path: ['悲伤','绝望','崩溃'] },
+      { words: ['放松','惬意','从容'], path: ['平静','放松','惬意'] },
+      { words: ['释然','释怀','豁达'], path: ['平静','释然','释怀'] },
+      { words: ['安定','踏实','安心'], path: ['平静','安定','踏实'] }
+    ];
+
+    const scores = {};
+    keywordMap.forEach(k => {
+      let score = 0;
+      k.words.forEach(w => { if (text.includes(w)) score += 1; });
+      if (score > 0) {
+        const key = k.path.join('>');
+        scores[key] = { path: k.path, score };
+      }
+    });
+
+    let candidates = Object.values(scores).sort((a, b) => b.score - a.score);
+    candidates = candidates.filter(c => !aiExcluded.some(ex => ex[0] === c.path[0] && ex[1] === c.path[1] && ex[2] === c.path[2]));
+
+    if (candidates.length === 0) {
+      const all = [];
+      WD.forEach((core, ci) => core.mid.forEach((mid, mi) => mid.l.forEach((leaf, li) => all.push({ core: core.n, mid: mid.n, leaf, ci, mi, li }))));
+      const avail = all.filter(item => !aiExcluded.some(ex => ex[0] === item.core && ex[1] === item.mid && ex[2] === item.leaf));
+      const pick = avail.length ? avail[Math.floor(Math.random() * avail.length)] : all[Math.floor(Math.random() * all.length)];
+      return pick;
+    }
+
+    const best = candidates[0].path;
+    const idx = findPathIndices(best[0], best[1], best[2]);
+    return { core: best[0], mid: best[1], leaf: best[2], ci: idx.ci, mi: idx.mi, li: idx.li };
+  }
+
+  function setAiLoading(loading, message) {
+    const btn = document.getElementById('choice-help');
+    if (!btn) return;
+    if (loading) {
+      btn.disabled = true;
+      btn.dataset.originalText = btn.textContent;
+      btn.textContent = message || 'AI 思考中……';
+    } else {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.originalText || '帮我找到我的情绪';
+    }
+  }
+
+  function showAiError(msg) {
+    const err = document.getElementById('ai-error-msg');
+    const retry = document.getElementById('ai-retry');
+    const text = document.getElementById('search-text');
+    const orb = document.querySelector('.search-orb-wrap');
+    if (err) { err.textContent = msg; err.style.display = 'block'; }
+    if (retry) retry.style.display = 'inline-block';
+    if (text) text.textContent = '连接失败';
+    if (orb) orb.style.display = 'none';
+  }
+
+  function resetAiSearchPage() {
+    const err = document.getElementById('ai-error-msg');
+    const retry = document.getElementById('ai-retry');
+    const text = document.getElementById('search-text');
+    const orb = document.querySelector('.search-orb-wrap');
+    if (err) err.style.display = 'none';
+    if (retry) retry.style.display = 'none';
+    if (text) text.textContent = '寻找情绪中';
+    if (orb) orb.style.display = 'flex';
+  }
+
+  async function runAiWheelFlow() {
+    if (aiLoading) return;
+    aiLoading = true;
+    setAiLoading(true);
+    resetAiSearchPage();
+    showPage('page-apikey');
+    let result;
+    try {
+      result = await callAiEmotion();
+    } catch (e) {
+      aiLoading = false;
+      setAiLoading(false);
+      showAiError('暂时连接不上，请重试');
+      return;
+    }
+    aiLoading = false;
+    setAiLoading(false);
+    aiResult = result;
+    showPage('page-log');
+    goLevel1();
+    setTimeout(() => {
+      wSelectCore(result.ci);
+      setTimeout(() => {
+        wSelectMid(result.ci, result.mi);
+        setTimeout(() => {
+          wSelectLeaf(result.ci, result.mi, result.li);
+          wConfirmBar.classList.remove('show');
+          setTimeout(() => {
+            document.getElementById('ai-emotion-display').textContent = result.leaf;
+            showPage('page-ai-confirm');
+          }, 1100);
+        }, 1100);
+      }, 1100);
+    }, 350);
+  }
+
+  document.getElementById('ai-confirm-yes').addEventListener('click', () => {
+    if (!aiResult) return;
+    openIntensityPopup(aiResult.leaf, function(intensity) {
+      const core = WD[aiResult.ci];
+      pendingEntry = {
+        date: new Date().toISOString(),
+        event: helpAnswers.event || '',
+        body: helpAnswers.body || '',
+        trigger: '',
+        thoughts: '',
+        consequence: '',
+        emotion: aiResult.leaf,
+        emotionPath: core.n + ' · ' + core.mid[aiResult.mi].n + ' · ' + aiResult.leaf,
+        intensity: intensity
+      };
+      saveEntry(pendingEntry);
+      pendingEntry = null;
+      showPage('page-feedback');
+    });
+  });
+
+  document.getElementById('ai-confirm-no').addEventListener('click', () => {
+    if (!aiResult) return;
+    aiExcluded.push([aiResult.core, aiResult.mid, aiResult.leaf]);
+    runAiWheelFlow();
+  });
+
+  document.getElementById('ai-retry').addEventListener('click', () => {
+    resetAiSearchPage();
+    runAiWheelFlow();
+  });
+
+  // ========== Intensity Popup ==========
+  let pendingIntensityConfirm = null;
+  function openIntensityPopup(emotion, onConfirm) {
+    pendingIntensityConfirm = onConfirm;
+    document.getElementById('intensity-emotion').textContent = emotion;
+    const slider = document.getElementById('intensity-slider');
+    const valueEl = document.getElementById('intensity-value');
+    slider.value = 5;
+    valueEl.textContent = '5';
+    updateSliderFill(slider);
+    document.getElementById('intensity-overlay').classList.add('show');
+  }
+  function updateSliderFill(slider) {
+    const val = slider.value;
+    const percent = (val / 10) * 100;
+    slider.style.background = 'linear-gradient(to right, var(--warm-glow) ' + percent + '%, rgba(205,198,230,0.18) ' + percent + '%)';
+  }
+  document.getElementById('intensity-slider').addEventListener('input', function() {
+    document.getElementById('intensity-value').textContent = this.value;
+    updateSliderFill(this);
+  });
+  document.getElementById('intensity-confirm').addEventListener('click', function() {
+    const intensity = parseInt(document.getElementById('intensity-slider').value, 10);
+    document.getElementById('intensity-overlay').classList.remove('show');
+    if (pendingIntensityConfirm) pendingIntensityConfirm(intensity);
+    pendingIntensityConfirm = null;
+  });
+
   // ========== Confirm → build pending entry → Reflection Cards ==========
   let pendingEntry = null;
 
@@ -1453,88 +2280,31 @@
     if(wSelCore===null||wSelMid===null||wSelLeaf===null) return;
     const core=WD[wSelCore];
     const leaf=core.mid[wSelMid].l[wSelLeaf];
-    pendingEntry={
-      date: new Date().toISOString(),
-      event: '', trigger: '', thoughts: '', consequence: '',
-      emotion: leaf,
-      emotionPath: core.n+' · '+core.mid[wSelMid].n+' · '+leaf
-    };
-    showPage('page-reflect');
-  });
-
-  // ========== Reflection Cards ==========
-  const reflectTrack = document.getElementById('reflect-track');
-  const reflectDots = document.querySelectorAll('.reflect-dot');
-  let reflectIndex = 0;
-
-  function resetReflect() {
-    reflectIndex = 0;
-    reflectTrack.style.transform = 'translateX(0%)';
-    document.querySelectorAll('.reflect-input').forEach(t => t.value = '');
-    document.querySelectorAll('.reflect-chip').forEach(c => c.classList.remove('picked'));
-    updateReflectDots();
-  }
-
-  function updateReflectDots() {
-    reflectDots.forEach((d, i) => {
-      d.classList.toggle('done', i < reflectIndex);
-      d.classList.toggle('current', i === reflectIndex);
-    });
-  }
-
-  // chip click → fill the textarea in the same card
-  document.querySelectorAll('.reflect-card').forEach(card => {
-    const input = card.querySelector('.reflect-input');
-    const chips = card.querySelectorAll('.reflect-chip');
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('picked'));
-        chip.classList.add('picked');
-        input.value = chip.textContent;
-        input.focus();
-      });
-    });
-  });
-
-  // confirm click → save field, advance or finish
-  document.querySelectorAll('.reflect-confirm').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.index, 10);
-      const card = btn.closest('.reflect-card');
-      const input = card.querySelector('.reflect-input');
-      const field = input.dataset.field;
-      if (pendingEntry) pendingEntry[field] = input.value.trim();
-
-      if (idx < 3) {
-        reflectIndex = idx + 1;
-        reflectTrack.style.transform = 'translateX(-' + (reflectIndex * 25) + '%)';
-        updateReflectDots();
-      } else {
-        // last card ("安住此刻") → finalize and save
-        reflectIndex = 4;
-        updateReflectDots();
-        if (pendingEntry) {
-          saveEntry(pendingEntry);
-          pendingEntry = null;
-        }
-        showPage('page-feedback');
-      }
+    openIntensityPopup(leaf, function(intensity){
+      pendingEntry={
+        date: new Date().toISOString(),
+        event: helpAnswers.event || '',
+        body: helpAnswers.body || '',
+        trigger: '',
+        thoughts: '',
+        consequence: '',
+        emotion: leaf,
+        emotionPath: core.n+' · '+core.mid[wSelMid].n+' · '+leaf,
+        intensity: intensity
+      };
+      saveEntry(pendingEntry);
+      pendingEntry = null;
+      showPage('page-feedback');
     });
   });
 
   document.getElementById('btn-back-reflect').addEventListener('click', () => {
-    if (reflectIndex > 0) {
-      reflectIndex -= 1;
-      reflectTrack.style.transform = 'translateX(-' + (reflectIndex * 25) + '%)';
-      updateReflectDots();
-    } else {
-      showPage('page-log');
-    }
+    showPage('page-ai-confirm');
   });
 
   goLevel1();
-
-  // ========== Calendar ==========
+  renderTagCategories('tag-categories', 'tag-subcategories', TAG_DATA, 'event');
+  renderTagCategories('body-tag-categories', 'body-tag-subcategories', BODY_TAG_DATA, 'body');
   let calendarCurrent = new Date();
 
   function formatDateKey(d) {
@@ -1629,12 +2399,11 @@
         const time = new Date(e.date || Date.now());
         const timeStr = time.getHours().toString().padStart(2, '0') + ':' + time.getMinutes().toString().padStart(2, '0');
         const emoji = emojiMap[e.emotion] || '💭';
+        const intensityText = e.intensity !== undefined && e.intensity !== null ? '<span style="color:var(--warm-glow);font-weight:600">强度 ' + e.intensity + '/10</span>' : '';
         let s = '<div class="modal-record">';
-        s += '<div class="re-emotion-line">' + emoji + ' ' + (e.emotion || '未选择') + '<span style="margin-left:auto;font-size:12px;color:#9d95bd;font-weight:400">' + timeStr + '</span></div>';
+        s += '<div class="re-emotion-line">' + emoji + ' ' + (e.emotion || '未选择') + intensityText + '<span style="margin-left:auto;font-size:12px;color:#9d95bd;font-weight:400">' + timeStr + '</span></div>';
         s += '<div class="re-label">发生了什么</div><div class="re-text">' + (e.event || '(未填写)') + '</div>';
-        s += '<div class="re-label">触发因素</div><div class="re-text">' + (e.trigger || '(未填写)') + '</div>';
-        s += '<div class="re-label">想法与行为</div><div class="re-text">' + (e.thoughts || '(未填写)') + '</div>';
-        s += '<div class="re-label">影响</div><div class="re-text">' + (e.consequence || '(未填写)') + '</div>';
+        s += '<div class="re-label">身体感觉</div><div class="re-text">' + (e.body || '(未填写)') + '</div>';
         s += '</div>';
         return s;
       }).join('');
@@ -1666,9 +2435,6 @@
   function renderStats() {
     const entries = getEntries();
     const emptyMsg = '<div class="stats-empty">还没有记录<br>每一次记录，都是看见自己的练习</div>';
-
-    const statsContainer = document.getElementById('stats-content');
-    if (statsContainer) statsContainer.innerHTML = entries.length ? '' : emptyMsg;
 
     if (entries.length === 0) {
       renderCalendar();
@@ -1714,7 +2480,7 @@
 
   // ========== Expandable chips ==========
   function setupExpandable() {
-    ['expand-distribution', 'expand-recent'].forEach(function(id) {
+    ['expand-calendar', 'expand-distribution', 'expand-recent'].forEach(function(id) {
       const el = document.getElementById(id);
       if (!el) return;
       el.querySelector('.expand-head').addEventListener('click', function() {
@@ -1730,6 +2496,154 @@
       localStorage.removeItem('emotion_entries');
       renderStats();
     }
+  });
+
+  // ========== Chat Page ==========
+  let chatHistory = [];
+  let chatInitialized = false;
+
+  function getLatestEmotion() {
+    const entries = getEntries();
+    if (entries.length === 0) return '';
+    const latest = entries[0];
+    console.log('[chat] entries[0] =', JSON.stringify(latest));
+    return latest.emotion || '';
+  }
+
+  function getLatestEntry() {
+    const entries = getEntries();
+    if (entries.length === 0) return null;
+    const latest = entries[0];
+    console.log('[chat] latest entry =', JSON.stringify(latest, null, 2));
+    return latest;
+  }
+
+  function addChatBubble(text, role) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'chat-bubble ' + role;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function initChat() {
+    if (chatInitialized) return;
+    chatInitialized = true;
+    chatHistory = [];
+    const entry = getLatestEntry();
+    if (!entry) {
+      const opening = '你好，我在这里。想聊些什么呢？';
+      chatHistory.push({ role: 'ai', text: opening });
+      addChatBubble(opening, 'ai');
+      return;
+    }
+    const emotion = entry.emotion || '某种情绪';
+    const intensity = entry.intensity !== undefined ? entry.intensity : '';
+    const userEvent = entry.event || '';
+    const userBody = entry.body || '';
+    const trigger = entry.trigger || '';
+
+    let opening = '你感觉到了' + emotion;
+    if (intensity !== '') opening += '（强度 ' + intensity + '/10）';
+    opening += '。';
+    if (userEvent) opening += '你提到发生了这样的事："' + userEvent + '"。';
+    opening += '能告诉我，是什么让你有这样的感受吗？';
+    console.log('[chat] opening =', opening);
+
+    chatHistory.push({ role: 'ai', text: opening });
+    addChatBubble(opening, 'ai');
+  }
+
+  document.getElementById('btn-open-chat').addEventListener('click', () => {
+    chatInitialized = false;
+    document.getElementById('chat-messages').innerHTML = '';
+    updateChatInputState();
+    showPage('page-chat');
+    setTimeout(initChat, 400);
+  });
+
+  document.getElementById('btn-back-chat').addEventListener('click', () => {
+    showPage('page-feedback');
+  });
+
+  // ========== Daily Chat Limit ==========
+  function getChatDateKey() {
+    const d = new Date();
+    return 'chat_count_' + d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function getChatCount() {
+    return parseInt(localStorage.getItem(getChatDateKey()) || '0', 10);
+  }
+  function incrementChatCount() {
+    const count = getChatCount() + 1;
+    localStorage.setItem(getChatDateKey(), String(count));
+  }
+  function updateChatInputState() {
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    const limitMsg = document.getElementById('chat-limit-msg');
+    const count = getChatCount();
+    if (count >= 2) {
+      input.disabled = true;
+      sendBtn.disabled = true;
+      input.placeholder = '';
+      if (limitMsg) limitMsg.style.display = 'block';
+    } else {
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.placeholder = '写下你想说的……';
+      if (limitMsg) limitMsg.style.display = 'none';
+    }
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    const text = input.value.trim();
+    if (!text) return;
+    if (getChatCount() >= 2) return;
+    addChatBubble(text, 'user');
+    chatHistory.push({ role: 'user', text: text });
+    input.value = '';
+    sendBtn.disabled = true;
+    sendBtn.textContent = '...';
+
+    const typingEl = document.createElement('div');
+    typingEl.className = 'chat-bubble ai typing';
+    typingEl.textContent = '正在倾听……';
+    document.getElementById('chat-messages').appendChild(typingEl);
+    document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+    try {
+      const historyText = chatHistory.map(m => (m.role === 'ai' ? '陪伴者' : '我') + '：' + m.text).join('\n');
+      const systemPrompt = '你是一个温柔、有耐心、擅长倾听的情绪陪伴者。不做诊断、不评判、不说教，只是帮助用户继续说出自己的感受。多用开放式问题引导。回复简短、温暖、自然，像朋友聊天，不要用 markdown 格式。';
+      const res = await fetch('https://emotionpp-proxy-yptjqnceab.cn-hangzhou.fcapp.run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemPrompt: systemPrompt,
+          userMessage: historyText
+        })
+      });
+      const proxyText = await res.text();
+      const proxyData = JSON.parse(proxyText);
+      const reply = proxyData.choices && proxyData.choices[0] && proxyData.choices[0].message && proxyData.choices[0].message.content ? proxyData.choices[0].message.content : JSON.stringify(proxyData);
+      typingEl.remove();
+      chatHistory.push({ role: 'ai', text: reply });
+      addChatBubble(reply, 'ai');
+      incrementChatCount();
+    } catch (e) {
+      typingEl.remove();
+      addChatBubble('暂时连接不上，请稍后再试', 'ai');
+    } finally {
+      updateChatInputState();
+    }
+  }
+
+  document.getElementById('chat-send').addEventListener('click', sendChatMessage);
+  document.getElementById('chat-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendChatMessage();
   });
 </script>
 
